@@ -3,464 +3,819 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Идеи для ивентов</title>
+    <title>Хроники Эфира | Портал зрителя</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+    
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
-
         :root {
-            --bg: #0f0f13;
-            --card-bg: rgba(30, 30, 40, 0.7);
-            --border: rgba(255, 255, 255, 0.1);
-            --text: #e2e8f0;
+            --accent-main: #ff3333; /* Сделал красный акцент по умолчанию под стиль ивентов */
+            --bg-dark: #07090f;
+            --bg-panel: #11141d;
+            --bg-card: rgba(25, 30, 45, 0.6);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(255, 255, 255, 0.2);
+            --text-main: #f1f5f9;
             --text-muted: #94a3b8;
-            --accent: #00ffcc;
-            --accent-hover: #00ccaa;
-            --danger: #ff4d4d;
-            --warn: #ffb020;
-            --success: #00d26a;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --accent-gold: #f59e0b;
+            --font-head: 'Unbounded', sans-serif;
+            --font-body: 'Inter', sans-serif;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg);
-            background-image: 
-                radial-gradient(circle at 15% 50%, rgba(0, 255, 204, 0.08), transparent 25%),
-                radial-gradient(circle at 85% 30%, rgba(176, 0, 255, 0.08), transparent 25%);
-            color: var(--text);
+            font-family: var(--font-body);
+            background-color: var(--bg-dark);
+            color: var(--text-main);
             min-height: 100vh;
-            padding-bottom: 50px;
-        }
-
-        header {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 40px;
-            background: rgba(15, 15, 19, 0.8);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border);
-            position: sticky;
-            top: 0;
-            z-index: 100;
+            flex-direction: column;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 15% 50%, rgba(255, 51, 51, 0.05), transparent 30%), radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.05), transparent 30%);
+            transition: background-color 0.3s;
         }
-        h1 { font-size: 24px; font-weight: 800; color: #fff; }
-        .admin-btn { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 20px; transition: 0.2s; }
-        .admin-btn:hover { color: #fff; transform: rotate(90deg); }
 
-        #admin-panel { display: none; background: #1a1a24; padding: 15px 40px; border-bottom: 1px solid var(--accent); }
-        #admin-panel.active { display: flex; gap: 15px; align-items: center; flex-wrap: wrap; }
-        .btn-danger { background: rgba(255, 77, 77, 0.2); color: var(--danger); border: 1px solid var(--danger); padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 12px; }
-        .btn-danger:hover { background: var(--danger); color: #fff; }
-        .btn-accent { background: var(--accent); color: #000; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 12px; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
 
-        .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; display: grid; grid-template-columns: 350px 1fr; gap: 30px; }
-        @media (max-width: 900px) { .container { grid-template-columns: 1fr; } }
-
-        .form-panel {
-            background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px;
-            padding: 25px; backdrop-filter: blur(12px); height: fit-content; position: sticky; top: 100px;
+        /* --- Шапка --- */
+        header {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(7, 9, 15, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 40px;
+            display: flex; justify-content: space-between; align-items: center;
         }
-        .form-panel h2 { font-size: 18px; margin-bottom: 20px; color: #fff; }
+        
+        .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
+        .logo-text { font-family: var(--font-head); font-size: 18px; font-weight: 800; display: flex; flex-direction: column; }
+        .logo-text span { font-family: var(--font-body); font-size: 11px; color: var(--text-muted); font-weight: 400; text-transform: uppercase; letter-spacing: 1px; }
+
+        .nav-tabs { display: flex; gap: 8px; background: rgba(255,255,255,0.03); padding: 6px; border-radius: 12px; border: 1px solid var(--border-color); }
+        .nav-btn {
+            background: transparent; border: none; color: var(--text-muted);
+            padding: 10px 24px; border-radius: 8px; cursor: pointer; 
+            font-family: var(--font-body); font-size: 14px; font-weight: 600; transition: 0.3s;
+        }
+        .nav-btn:hover { color: #fff; background: rgba(255,255,255,0.05); }
+        .nav-btn.active { background: var(--accent-main); color: #000; box-shadow: 0 0 15px rgba(255, 51, 51, 0.3); }
+
+        .header-actions { display: flex; align-items: center; gap: 15px; }
+        .btn-admin { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 20px; transition: 0.3s; }
+        .btn-admin:hover { color: var(--accent-main); transform: rotate(90deg); }
+
+        /* --- Админ Панель --- */
+        #admin-panel { display: none; background: var(--bg-panel); padding: 15px 40px; border-bottom: 1px solid var(--accent-main); align-items: center; gap: 15px; flex-wrap: wrap; }
+        #admin-panel.active { display: flex; animation: fadeIn 0.3s ease; }
+        .admin-title { font-weight: 600; font-size: 14px; color: #fff; margin-right: auto; }
+        .btn { padding: 10px 20px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; border: none; transition: 0.2s; font-family: var(--font-body); }
+        .btn-primary { background: var(--accent-main); color: #fff; }
+        .btn-primary:hover { background: #fff; color: #000; box-shadow: 0 0 15px rgba(255,255,255,0.4); }
+        .btn-outline { background: transparent; color: var(--text-muted); border: 1px solid var(--border-color); }
+        .btn-outline:hover { color: #fff; border-color: #fff; }
+        .btn-danger { background: rgba(239, 68, 68, 0.1); color: var(--accent-red); border: 1px solid rgba(239, 68, 68, 0.3); }
+        .btn-danger:hover { background: var(--accent-red); color: #fff; }
+
+        /* --- Контент --- */
+        .main-content { flex: 1; max-width: 1200px; margin: 0 auto; width: 100%; padding: 40px 20px; }
+        .tab-pane { display: none; animation: fadeIn 0.4s ease; }
+        .tab-pane.active { display: block; }
+
+        /* --- Блоки --- */
+        .block-hero { text-align: center; padding: 60px 0; }
+        .hero-badge { display: inline-block; padding: 6px 16px; background: rgba(255, 51, 51, 0.1); border: 1px solid var(--accent-main); color: var(--accent-main); border-radius: 20px; font-size: 12px; font-weight: 600; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px; }
+        .hero-title { font-family: var(--font-head); font-size: 52px; font-weight: 800; line-height: 1.1; margin-bottom: 20px; }
+        .hero-title em { font-style: normal; color: var(--accent-main); text-shadow: 0 0 20px rgba(255, 51, 51, 0.4); }
+        .hero-desc { font-size: 18px; color: var(--text-muted); max-width: 600px; margin: 0 auto 40px; line-height: 1.6; }
+        .hero-btns { display: flex; gap: 15px; justify-content: center; }
+        .hero-btns .btn { padding: 15px 32px; font-size: 15px; }
+        .hero-img { max-width: 100%; height: auto; border-radius: 20px; margin: 30px auto; display: block; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+
+        .block-features { padding: 40px 0; }
+        .section-title { font-family: var(--font-head); font-size: 32px; text-align: center; margin-bottom: 40px; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .feature-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 30px; backdrop-filter: blur(10px); transition: 0.3s; }
+        .feature-card:hover { border-color: var(--border-hover); transform: translateY(-5px); }
+        .feature-icon { font-size: 32px; margin-bottom: 20px; }
+        .feature-img { width: 100%; height: 180px; object-fit: cover; border-radius: 10px; margin-bottom: 20px; }
+        .feature-card h3 { font-family: var(--font-head); font-size: 18px; margin-bottom: 10px; }
+        .feature-card p { color: var(--text-muted); font-size: 14px; line-height: 1.5; }
+
+        .block-text { padding: 40px 0; text-align: center; }
+        .block-text .section-title { margin-bottom: 20px; }
+        .block-text p { color: var(--text-muted); font-size: 16px; line-height: 1.8; max-width: 800px; margin: 0 auto; }
+
+        /* --- Магазин --- */
+        .shop-filters { display: flex; justify-content: center; gap: 10px; margin-bottom: 40px; }
+        .shop-filter-btn { background: transparent; border: 1px solid var(--border-color); color: var(--text-muted); padding: 10px 24px; border-radius: 30px; cursor: pointer; font-weight: 600; transition: 0.3s; }
+        .shop-filter-btn:hover { border-color: #fff; color: #fff; }
+        .shop-filter-btn.active { background: var(--accent-main); border-color: var(--accent-main); color: #fff; box-shadow: 0 0 15px rgba(255, 51, 51, 0.3); }
+
+        .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 25px; margin-top: 30px; }
+        .shop-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 20px; padding: 30px; display: flex; flex-direction: column; transition: 0.3s; position: relative; overflow: hidden; backdrop-filter: blur(10px); }
+        .shop-card:hover { border-color: var(--border-hover); transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.4); }
+        
+        .shop-card.popular { border-color: var(--accent-gold); box-shadow: 0 0 30px rgba(245, 158, 11, 0.15); }
+        .shop-card.popular::before { content: "🔥 Популярно"; position: absolute; top: 0; right: 0; background: var(--accent-gold); color: #000; font-size: 11px; font-weight: 800; padding: 6px 15px; border-bottom-left-radius: 12px; }
+        
+        /* Стиль для ивентов */
+        .shop-card.event { border-color: rgba(255, 51, 51, 0.3); background: linear-gradient(180deg, rgba(30, 20, 25, 0.8) 0%, rgba(20, 20, 30, 0.6) 100%); }
+        .shop-card.event::before { content: "⚡ Донат-ивент"; position: absolute; top: 0; right: 0; background: var(--accent-main); color: #fff; font-size: 11px; font-weight: 800; padding: 6px 15px; border-bottom-left-radius: 12px; }
+
+        .shop-img { width: 100%; height: 140px; object-fit: contain; margin-bottom: 15px; background: rgba(0,0,0,0.2); border-radius: 12px; padding: 10px; }
+        .shop-icon { font-size: 40px; margin-bottom: 15px; }
+        .shop-title { font-family: var(--font-head); font-size: 20px; margin-bottom: 8px; }
+        .shop-price { font-size: 26px; font-weight: 800; color: var(--accent-main); margin-bottom: 20px; display: flex; align-items: baseline; gap: 5px; }
+        .shop-price small { font-size: 14px; color: var(--text-muted); font-weight: 400; }
+        .shop-desc { font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 20px; flex-grow: 1; }
+        
+        .shop-features { list-style: none; margin-bottom: 25px; }
+        .shop-features li { font-size: 12px; color: #e2e8f0; margin-bottom: 10px; display: flex; align-items: flex-start; gap: 8px; line-height: 1.4; }
+        .shop-features li::before { content: "✓"; color: var(--accent-green); font-weight: bold; }
+        
+        .buy-btn { display: block; width: 100%; text-align: center; text-decoration: none; background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff; padding: 15px; border-radius: 12px; font-family: var(--font-head); font-weight: 800; font-size: 15px; transition: 0.3s; border: none; cursor: pointer; text-shadow: 0 1px 2px rgba(0,0,0,0.3); }
+        .buy-btn:hover { transform: scale(1.02); box-shadow: 0 10px 20px rgba(239, 68, 68, 0.3); }
+        
+        /* Кнопка для привилегий */
+        .shop-card.priv .buy-btn { background: linear-gradient(135deg, var(--accent-gold), #d97706); }
+
+        /* --- Идеи --- */
+        .ideas-layout { display: grid; grid-template-columns: 360px 1fr; gap: 30px; }
+        @media (max-width: 900px) { .ideas-layout { grid-template-columns: 1fr; } }
+        .form-panel { background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 16px; padding: 25px; height: fit-content; position: sticky; top: 100px; }
+        .form-panel h2 { font-family: var(--font-head); font-size: 20px; margin-bottom: 20px; }
         .form-group { margin-bottom: 15px; }
-        .form-group label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 5px; font-weight: 600; }
-        .form-group input, .form-group textarea, .form-group select {
-            width: 100%; background: rgba(0, 0, 0, 0.3); border: 1px solid var(--border);
-            color: #fff; padding: 12px; border-radius: 8px; font-family: 'Inter', sans-serif; font-size: 14px; outline: none; transition: 0.2s;
-        }
-        .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--accent); box-shadow: 0 0 10px rgba(0, 255, 204, 0.2); }
-        .form-group textarea { resize: vertical; min-height: 80px; }
-        .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        .submit-btn {
-            width: 100%; background: var(--accent); color: #000; border: none; padding: 14px;
-            border-radius: 8px; font-weight: 800; font-size: 15px; cursor: pointer; transition: 0.2s; margin-top: 10px;
-        }
-        .submit-btn:hover { background: var(--accent-hover); transform: translateY(-2px); }
-
-        .toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
-        .search-input { background: var(--card-bg); border: 1px solid var(--border); color: #fff; padding: 8px 16px; border-radius: 20px; outline: none; font-family: 'Inter', sans-serif; width: 250px; }
-        .search-input:focus { border-color: var(--accent); }
-        
+        .form-group label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; font-weight: 500; }
+        .form-control { width: 100%; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); color: #fff; padding: 12px 15px; border-radius: 10px; font-family: var(--font-body); font-size: 14px; outline: none; transition: 0.2s; }
+        .form-control:focus { border-color: var(--accent-main); box-shadow: 0 0 10px rgba(255,51,51,0.1); }
+        textarea.form-control { resize: vertical; min-height: 100px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .ideas-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px; }
         .filters { display: flex; gap: 8px; flex-wrap: wrap; }
-        .filter-btn {
-            background: transparent; border: 1px solid var(--border); color: var(--text-muted);
-            padding: 6px 14px; border-radius: 20px; cursor: pointer; font-size: 13px; transition: 0.2s;
-        }
+        .filter-btn { background: transparent; border: 1px solid var(--border-color); color: var(--text-muted); padding: 8px 16px; border-radius: 20px; cursor: pointer; font-size: 13px; transition: 0.2s; }
         .filter-btn:hover { border-color: #fff; color: #fff; }
-        .filter-btn.active { background: #fff; color: #000; border-color: #fff; font-weight: 600; }
-
+        .filter-btn.active { background: #fff; color: #000; font-weight: 600; border-color: #fff; }
+        .search-input { background: var(--bg-card); border: 1px solid var(--border-color); color: #fff; padding: 10px 16px; border-radius: 20px; outline: none; width: 250px; font-family: var(--font-body); font-size: 13px; }
         .ideas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
-        
-        .idea-card {
-            background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px;
-            padding: 20px; backdrop-filter: blur(12px); display: flex; flex-direction: column;
-            transition: 0.3s; position: relative; overflow: hidden;
-        }
-        .idea-card:hover { transform: translateY(-5px); border-color: rgba(255, 255, 255, 0.3); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
-        .idea-card.pinned { border-color: var(--accent); box-shadow: 0 0 20px rgba(0, 255, 204, 0.15); }
-        .idea-card.pinned::before {
-            content: "📌 Выбор стримера"; position: absolute; top: 0; right: 0;
-            background: var(--accent); color: #000; font-size: 10px; font-weight: 800;
-            padding: 4px 10px; border-bottom-left-radius: 8px;
-        }
-        .idea-card.status-in_progress { border-left: 4px solid var(--warn); }
-        .idea-card.status-implemented { border-left: 4px solid var(--success); opacity: 0.7; }
-
-        .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; gap: 10px; }
-        .card-title { font-size: 18px; font-weight: 600; color: #fff; line-height: 1.3; }
-        .badges { display: flex; flex-direction: column; gap: 5px; align-items: flex-end; }
-        
-        .badge { padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 800; text-transform: uppercase; white-space: nowrap; }
-        .badge.danger { background: rgba(255, 77, 77, 0.15); color: var(--danger); border: 1px solid rgba(255, 77, 77, 0.3); }
-        .badge.fun { background: rgba(255, 215, 0, 0.15); color: #ffd700; border: 1px solid rgba(255, 215, 0, 0.3); }
-        .badge.helpful { background: rgba(0, 255, 0, 0.15); color: #00ff00; border: 1px solid rgba(0, 255, 0, 0.3); }
-        .badge.chaos { background: rgba(176, 0, 255, 0.15); color: #b000ff; border: 1px solid rgba(176, 0, 255, 0.3); }
-        .badge.donate { background: rgba(0, 191, 255, 0.15); color: #00bfff; border: 1px solid rgba(0, 191, 255, 0.3); }
-        
-        .status-badge { font-size: 10px; padding: 2px 8px; border-radius: 10px; background: #333; color: #ccc; }
-        .status-in_progress .status-badge { background: rgba(255, 176, 32, 0.2); color: var(--warn); }
-        .status-implemented .status-badge { background: rgba(0, 210, 106, 0.2); color: var(--success); }
-
-        .card-desc { font-size: 14px; color: var(--text-muted); line-height: 1.5; margin-bottom: 15px; flex-grow: 1; }
-        
-        .card-meta { display: flex; gap: 10px; font-size: 12px; margin-bottom: 15px; }
-        .cost-tag { background: rgba(255, 215, 0, 0.1); color: #ffd700; padding: 2px 8px; border-radius: 4px; font-weight: 600; }
-        
-        .card-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 15px; }
-        .author { font-size: 12px; color: var(--text-muted); }
-        .author span { color: var(--accent); font-weight: 600; }
-        
-        .actions { display: flex; gap: 8px; }
-        .action-btn {
-            background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--text-muted);
-            cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px;
-            font-size: 13px; font-weight: 600; transition: 0.2s; padding: 6px 10px; border-radius: 6px;
-        }
+        .idea-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; transition: 0.3s; position: relative; }
+        .idea-card.pinned { border-color: var(--accent-main); box-shadow: 0 0 20px rgba(255, 51, 51, 0.1); }
+        .idea-card.pinned::before { content: "📌 Выбор стримера"; position: absolute; top: 0; right: 0; background: var(--accent-main); color: #000; font-size: 10px; font-weight: 800; padding: 4px 10px; border-bottom-left-radius: 8px; }
+        .idea-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; gap: 10px; }
+        .idea-title { font-size: 16px; font-weight: 600; line-height: 1.3; }
+        .badge { padding: 4px 8px; border-radius: 6px; font-size: 10px; font-weight: 800; text-transform: uppercase; white-space: nowrap; }
+        .badge.danger { background: rgba(239, 68, 68, 0.15); color: #ef4444; }
+        .badge.fun { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+        .badge.helpful { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+        .badge.chaos { background: rgba(139, 92, 246, 0.15); color: #8b5cf6; }
+        .badge.donate { background: rgba(255, 51, 51, 0.15); color: #ff3333; }
+        .idea-desc { font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 15px; flex-grow: 1; }
+        .idea-meta { display: flex; align-items: center; gap: 10px; font-size: 12px; margin-bottom: 15px; }
+        .cost-tag { background: rgba(245, 158, 11, 0.1); color: #f59e0b; padding: 3px 8px; border-radius: 4px; font-weight: 600; }
+        .idea-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color); padding-top: 15px; }
+        .idea-author { font-size: 12px; color: var(--text-muted); }
+        .idea-author span { color: var(--accent-main); font-weight: 600; }
+        .idea-actions { display: flex; gap: 8px; }
+        .action-btn { background: rgba(255,255,255,0.05); border: 1px solid var(--border-color); color: var(--text-muted); padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; transition: 0.2s; display: flex; align-items: center; gap: 5px; }
         .action-btn:hover { background: rgba(255,255,255,0.1); color: #fff; }
-        .action-btn.upvote:hover { border-color: var(--success); color: var(--success); }
-        .action-btn.upvote.active { background: rgba(0, 210, 106, 0.1); border-color: var(--success); color: var(--success); }
-        
-        .admin-controls { display: none; gap: 5px; margin-top: 10px; border-top: 1px dashed var(--border); padding-top: 10px; }
-        .admin-controls.active { display: flex; flex-wrap: wrap; }
+        .action-btn.upvote.active { background: rgba(16, 185, 129, 0.1); border-color: #10b981; color: #10b981; }
+        .admin-controls { display: none; gap: 5px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-color); flex-wrap: wrap; }
+        .admin-controls.active { display: flex; }
         .admin-controls button { background: rgba(255,255,255,0.1); border: none; color: #fff; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 11px; }
         .admin-controls button:hover { background: rgba(255,255,255,0.2); }
-        .admin-controls button.del:hover { background: var(--danger); }
-        .admin-controls button.status-btn.active { background: var(--accent); color: #000; font-weight: bold; }
+        .admin-controls button.del:hover { background: var(--accent-red); }
+        .admin-controls button.status-btn.active { background: var(--accent-main); color: #000; font-weight: bold; }
 
-        .empty-state { grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: var(--text-muted); }
+        /* --- Модалки --- */
+        .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: none; align-items: center; justify-content: center; z-index: 1000; backdrop-filter: blur(5px); padding: 20px; }
+        .modal-bg.show { display: flex; animation: fadeIn 0.2s ease; }
+        .modal { background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 16px; width: 100%; max-width: 800px; max-height: 90vh; display: flex; flex-direction: column; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+        .modal-header { padding: 20px 25px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; }
+        .modal-header h3 { font-family: var(--font-head); color: #fff; font-size: 20px; }
+        .modal-close { background: none; border: none; color: var(--text-muted); font-size: 24px; cursor: pointer; }
+        .modal-close:hover { color: #fff; }
+        .modal-body { padding: 25px; overflow-y: auto; }
+        .modal-footer { padding: 20px 25px; border-top: 1px solid var(--border-color); display: flex; justify-content: flex-end; gap: 10px; }
         
-        #toast {
-            position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(100px);
-            background: var(--accent); color: #000; padding: 12px 24px; border-radius: 30px;
-            font-weight: 600; font-size: 14px; transition: 0.3s; opacity: 0; z-index: 1000; box-shadow: 0 5px 20px rgba(0, 255, 204, 0.4);
-        }
-        #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+        .edit-group { margin-bottom: 15px; }
+        .edit-group label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 5px; }
+        .edit-group input, .edit-group textarea, .edit-group select { width: 100%; background: rgba(0,0,0,0.5); border: 1px solid var(--border-color); color: #fff; padding: 10px 12px; border-radius: 8px; font-family: var(--font-body); font-size: 13px; outline: none; }
+        .edit-group input[type="color"] { padding: 0; width: 50px; height: 38px; cursor: pointer; }
+        .edit-group input[type="file"] { background: transparent; border: none; padding: 0; color: #ccc; }
 
-        .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: none; align-items: center; justify-content: center; z-index: 1000; backdrop-filter: blur(5px); }
-        .modal-bg.show { display: flex; }
-        .modal { background: #1a1a24; border: 1px solid var(--border); border-radius: 12px; width: 90%; max-width: 650px; padding: 20px; }
-        .modal h3 { margin-bottom: 15px; color: #fff; }
-        .modal p { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; }
-        .modal textarea { width: 100%; height: 350px; background: #0f0f13; color: var(--accent); border: 1px solid var(--border); border-radius: 8px; padding: 15px; font-family: monospace; font-size: 13px; resize: none; outline: none; margin-bottom: 15px; }
-        .modal input { width: 100%; background: #0f0f13; color: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 12px; outline: none; margin-bottom: 15px; font-family: 'Inter', sans-serif; }
-        .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
-        .modal-actions button { padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; border: none; }
-        .modal-actions button.close { background: transparent; color: var(--text-muted); }
-        .modal-actions button.copy { background: var(--accent); color: #000; }
+        /* --- Конструктор --- */
+        .constructor-layout { display: grid; grid-template-columns: 250px 1fr; gap: 20px; }
+        .constructor-sidebar { background: rgba(0,0,0,0.2); border-radius: 10px; padding: 15px; }
+        .page-select-btn { display: block; width: 100%; padding: 10px; text-align: left; background: transparent; border: none; color: var(--text-muted); cursor: pointer; border-radius: 6px; margin-bottom: 5px; }
+        .page-select-btn:hover { background: rgba(255,255,255,0.05); color: #fff; }
+        .page-select-btn.active { background: var(--accent-main); color: #fff; font-weight: 600; }
+        
+        .block-list-item { background: rgba(255,255,255,0.05); border: 1px solid var(--border-color); border-radius: 8px; padding: 10px 15px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+        .block-list-item span { font-weight: 600; font-size: 14px; color: #fff; }
+        .block-actions { display: flex; gap: 5px; }
+        .block-actions button { background: rgba(255,255,255,0.1); border: none; color: #fff; padding: 4px 8px; border-radius: 4px; cursor: pointer; }
+        .block-actions button:hover { background: rgba(255,255,255,0.2); }
+        .block-actions button.del:hover { background: var(--accent-red); }
+
+        .feature-edit-item, .shop-edit-item { background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); border-radius: 8px; padding: 15px; margin-bottom: 10px; position: relative; }
+        .del-item-btn { position: absolute; top: 10px; right: 10px; background: rgba(239, 68, 68, 0.2); color: #ef4444; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; }
+
+        /* --- Toast --- */
+        #toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--accent-main); color: #fff; padding: 14px 28px; border-radius: 30px; font-weight: 600; font-size: 14px; transition: 0.4s; opacity: 0; z-index: 1000; font-family: var(--font-body); }
+        #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+        footer { border-top: 1px solid var(--border-color); padding: 30px 20px; text-align: center; color: var(--text-muted); font-size: 13px; margin-top: auto; }
     </style>
 </head>
 <body>
 
     <header>
-        <h1>💡 Идеи для ивентов</h1>
-        <button class="admin-btn" id="admin-toggle" title="Режим стримера">⚙️</button>
+        <a href="#" class="logo" onclick="switchTab('home'); return false;">
+            <div class="logo-text">Хроники Эфира<span>Ether Chronicles</span></div>
+        </a>
+        <div class="nav-tabs">
+            <button class="nav-btn active" data-tab="home">🏠 Главная</button>
+            <button class="nav-btn" data-tab="ideas">💡 Идеи</button>
+            <button class="nav-btn" data-tab="shop">👑 Магазин</button>
+        </div>
+        <div class="header-actions">
+            <button class="btn-admin" id="admin-toggle" title="Режим стримера">⚙️</button>
+        </div>
     </header>
 
     <div id="admin-panel">
-        <span style="color:#fff; font-weight:600; font-size:14px;">Режим стримера</span>
-        <button class="btn-accent" id="webhook-btn">⚙️ Webhook</button>
-        <button class="btn-danger" id="clear-all-btn">🗑 Очистить всё</button>
-        <button class="btn-danger" style="background:transparent; color:#94a3b8; border-color:#94a3b8;" onclick="toggleAdmin()">Выйти</button>
+        <div class="admin-title">Режим стримера</div>
+        <button class="btn btn-primary" id="btn-constructor">🧱 Конструктор сайта</button>
+        <button class="btn btn-outline" id="webhook-btn">🔗 Webhook</button>
+        <button class="btn btn-danger" id="clear-all-btn">🗑 Очистить идеи</button>
+        <button class="btn btn-outline" onclick="toggleAdmin()">Выйти</button>
     </div>
 
-    <div class="container">
-        <!-- Форма -->
-        <div class="form-panel">
-            <h2>💡 Предложить идею</h2>
-            <form id="idea-form">
-                <div class="form-group">
-                    <label>Ваш ник</label>
-                    <input type="text" id="author" placeholder="Twitch / YouTube" maxlength="20" required>
+    <div class="main-content">
+        <!-- Главная -->
+        <section class="tab-pane active" id="tab-home">
+            <div id="page-container-home"></div>
+        </section>
+
+        <!-- Идеи -->
+        <section class="tab-pane" id="tab-ideas">
+            <div class="ideas-layout">
+                <div class="form-panel">
+                    <h2>💡 Предложить идею</h2>
+                    <form id="idea-form">
+                        <div class="form-group"><label>Ваш ник</label><input type="text" id="author" class="form-control" placeholder="Twitch / YouTube" maxlength="20" required></div>
+                        <div class="form-group"><label>Название ивента</label><input type="text" id="title" class="form-control" placeholder="Кратко и понятно" maxlength="40" required></div>
+                        <div class="form-group"><label>Описание</label><textarea id="desc" class="form-control" placeholder="Что должно произойти?" maxlength="300" required></textarea></div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Категория</label>
+                                <select id="category" class="form-control">
+                                    <option value="danger">⚔️ Опасно</option><option value="fun">🎉 Весело</option><option value="helpful">💚 Полезно</option><option value="chaos">🌀 Хаос</option><option value="donate">💰 Донат</option>
+                                </select>
+                            </div>
+                            <div class="form-group"><label>Цена (очки)</label><input type="number" id="cost" class="form-control" value="50" min="0" max="9999" required></div>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px;">Отправить идею</button>
+                    </form>
                 </div>
-                <div class="form-group">
-                    <label>Название ивента</label>
-                    <input type="text" id="title" placeholder="Кратко и понятно" maxlength="40" required>
-                </div>
-                <div class="form-group">
-                    <label>Описание (что должно произойти?)</label>
-                    <textarea id="desc" placeholder="Опиши механику ивента..." maxlength="300" required></textarea>
-                </div>
-                <div class="row-2">
-                    <div class="form-group">
-                        <label>Категория</label>
-                        <select id="category">
-                            <option value="danger">⚔️ Опасно</option>
-                            <option value="fun">🎉 Весело</option>
-                            <option value="helpful">💚 Полезно</option>
-                            <option value="chaos">🌀 Хаос</option>
-                            <option value="donate">💰 Донат</option>
-                        </select>
+                <div>
+                    <div class="ideas-toolbar">
+                        <div class="filters" id="filters">
+                            <button class="filter-btn active" data-filter="all">Все</button><button class="filter-btn" data-filter="danger">Опасно</button><button class="filter-btn" data-filter="fun">Весело</button><button class="filter-btn" data-filter="helpful">Полезно</button><button class="filter-btn" data-filter="chaos">Хаос</button><button class="filter-btn" data-filter="donate">Донат</button>
+                        </div>
+                        <input type="text" class="search-input" id="search" placeholder="Поиск идей...">
                     </div>
-                    <div class="form-group">
-                        <label>Стоимость (очки)</label>
-                        <input type="number" id="cost" value="50" min="0" max="9999" required>
+                    <div class="ideas-grid" id="ideas-grid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Магазин -->
+        <section class="tab-pane" id="tab-shop">
+            <div id="page-container-shop"></div>
+        </section>
+    </div>
+
+    <!-- Модалка: Конструктор -->
+    <div class="modal-bg" id="constructor-modal">
+        <div class="modal" style="max-width: 900px;">
+            <div class="modal-header">
+                <h3>🧱 Конструктор сайта</h3>
+                <button class="modal-close" onclick="document.getElementById('constructor-modal').classList.remove('show')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="constructor-layout">
+                    <div class="constructor-sidebar">
+                        <h4 style="margin-bottom:10px; font-size:12px; color:var(--text-muted); text-transform:uppercase;">Настройки</h4>
+                        <div class="edit-group">
+                            <label>Акцентный цвет</label>
+                            <input type="color" id="theme-color-picker" onchange="updateThemeColor(this.value)">
+                        </div>
+                        <hr style="border-color:var(--border-color); margin:15px 0;">
+                        <h4 style="margin-bottom:10px; font-size:12px; color:var(--text-muted); text-transform:uppercase;">Страницы</h4>
+                        <button class="page-select-btn active" onclick="selectConstructorPage('home', this)">Главная</button>
+                        <button class="page-select-btn" onclick="selectConstructorPage('shop', this)">Магазин</button>
+                    </div>
+                    <div>
+                        <div id="block-list"></div>
+                        <div style="display:flex; gap:10px; margin-top:20px;">
+                            <select id="new-block-type" class="form-control" style="width:200px;">
+                                <option value="hero">Заголовок (Hero)</option>
+                                <option value="features">Сетка карточек</option>
+                                <option value="text">Текстовый блок</option>
+                                <option value="shop">Блок магазина</option>
+                            </select>
+                            <button class="btn btn-primary" onclick="addNewBlock()">+ Добавить блок</button>
+                        </div>
                     </div>
                 </div>
-                <button type="submit" class="submit-btn">Отправить идею</button>
-            </form>
-        </div>
-
-        <!-- Сетка идей -->
-        <div>
-            <div class="toolbar">
-                <div class="filters" id="filters">
-                    <button class="filter-btn active" data-filter="all">Все</button>
-                    <button class="filter-btn" data-filter="danger">Опасно</button>
-                    <button class="filter-btn" data-filter="fun">Весело</button>
-                    <button class="filter-btn" data-filter="helpful">Полезно</button>
-                    <button class="filter-btn" data-filter="chaos">Хаос</button>
-                    <button class="filter-btn" data-filter="donate">Донат</button>
-                </div>
-                <input type="text" class="search-input" id="search" placeholder="Поиск по названию или автору...">
             </div>
-
-            <div class="ideas-grid" id="ideas-grid"></div>
-        </div>
-    </div>
-
-    <!-- Модалка YAML -->
-    <div class="modal-bg" id="yaml-modal">
-        <div class="modal">
-            <h3>📋 Код для events.yml</h3>
-            <p>Скопируйте этот код и вставьте в плагин. <b>Внимание:</b> в блоке <code>effects</code> находится заготовка, допишите нужные параметры.</p>
-            <textarea id="yaml-code" readonly></textarea>
-            <div class="modal-actions">
-                <button class="close" onclick="document.getElementById('yaml-modal').classList.remove('show')">Закрыть</button>
-                <button class="copy" onclick="copyYaml()">Скопировать</button>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="document.getElementById('constructor-modal').classList.remove('show')">Закрыть</button>
+                <button class="btn btn-primary" onclick="saveConstructor()">Сохранить и применить</button>
             </div>
         </div>
     </div>
 
-    <!-- Модалка Webhook -->
-    <div class="modal-bg" id="webhook-modal">
-        <div class="modal">
-            <h3>🔗 Discord Webhook</h3>
-            <p>Вставьте URL вебхука из настроек канала Discord. Все новые идеи будут прилетать туда.</p>
-            <input type="text" id="webhook-url" placeholder="https://discord.com/api/webhooks/...">
-            <div class="modal-actions">
-                <button class="close" onclick="document.getElementById('webhook-modal').classList.remove('show')">Отмена</button>
-                <button class="copy" onclick="saveWebhook()">Сохранить</button>
+    <!-- Модалка: Редактирование блока -->
+    <div class="modal-bg" id="block-edit-modal">
+        <div class="modal" style="max-width: 700px;">
+            <div class="modal-header">
+                <h3 id="block-edit-title">Редактирование</h3>
+                <button class="modal-close" onclick="document.getElementById('block-edit-modal').classList.remove('show')">×</button>
+            </div>
+            <div class="modal-body" id="block-edit-body"></div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="document.getElementById('block-edit-modal').classList.remove('show')">Отмена</button>
+                <button class="btn btn-primary" onclick="applyBlockEdit()">Применить</button>
             </div>
         </div>
     </div>
 
     <div id="toast"></div>
+    <footer><p>© 2026 Хроники Эфира. Не связан с Mojang Studios и Microsoft.</p></footer>
 
     <script>
-        let ideas = JSON.parse(localStorage.getItem('streamchaos_ideas_v3')) || [];
-        let currentFilter = 'all';
-        let currentSort = 'new';
-        let isAdmin = false;
-        let userVotes = JSON.parse(localStorage.getItem('streamchaos_votes_v3')) || {};
-        let searchQuery = '';
-        let webhookUrl = localStorage.getItem('streamchaos_webhook') || '';
+        // --- Данные по умолчанию ---
+        const DEFAULT_DATA = {
+            theme: { accent: "#ff3333" }, // Красный акцент по умолчанию
+            pages: {
+                home: [
+                    { id: "h1", type: "hero", data: { title: "Добро пожаловать на <br><em>Хроники Эфира</em>", desc: "Здесь твои идеи и донаты превращаются в хаос на сервере. Предлагай свои ивенты, покупай привилегии и смотри, как стример выживает!", image: "", btn1: "💡 Предложить идею", url1: "tab:ideas", btn2: "👑 В магазин", url2: "tab:shop" } },
+                    { id: "h2", type: "features", data: { title: "Почему у нас круто?", items: [ { icon: "💡", image: "", title: "Предложи идею", desc: "Придумай самый безумный ивент, опиши его и отправь нам." }, { icon: "👑", image: "", title: "Поддержи стримера", desc: "Покупай VIP-статусы, очки и многое другое." }, { icon: "⚔️", image: "", title: "Выживи в хаосе", desc: "Голосуй за ивенты, которые обрушатся на стримера." } ] } }
+                ],
+                shop: [
+                    { id: "s1", type: "shop", data: { title: "Магазин и Привилегии", desc: "Поддержи стрим или закажи персональный хаос!" } }
+                ]
+            },
+            shopItems: [
+                // Привилегии
+                { type: "priv", icon: "👑", image: "", title: "VIP-статус (30 дней)", price: "99", priceSuffix: "₽ / мес", desc: "Максимальный набор возможностей.", popular: true, features: ["VIP-роль в Discord", "Префикс [VIP] в чате", "Свой звук входа (/menu)", "/seen и /coords", "X2 очки за сообщения"], link: "https://donationalerts.com/" },
+                { type: "priv", icon: "🪙", image: "", title: "Очки / Баллы", price: "1", priceSuffix: "₽", desc: "При покупке очков пишите в сообщение при оплате ваш ник на ютубе, который начинается с @.", popular: false, features: ["1 рубль = 2 очка / балла"], link: "https://donationalerts.com/" },
+                { type: "priv", icon: "🔊", image: "", title: "Озвучка чата", price: "70", priceSuffix: "₽ мес", desc: "После покупки, ваши сообщения будут озвучиваться на стриме.", popular: false, features: ["Озвучка чата на месяц"], link: "https://donationalerts.com/" },
+                
+                // Донат-ивенты (из скриншота)
+                { type: "event", icon: "🧸", image: "", title: "Выдать тотем", price: "15", priceSuffix: "₽", desc: "Стример получает тотем бессмертия.", popular: false, features: [], link: "https://donationalerts.com/" },
+                { type: "event", icon: "🌀", image: "", title: "Путаница рецептов", price: "25", priceSuffix: "₽", desc: "Все крафты на время дают случайный результат.", popular: false, features: [], link: "https://donationalerts.com/" },
+                { type: "event", icon: "🪙", image: "", title: "МОНЕТА СУДЬБЫ", price: "33", priceSuffix: "₽", desc: "Орёл — богатство, решка — проклятие.", popular: false, features: [], link: "https://donationalerts.com/" },
+                { type: "event", icon: "☠️", image: "", title: "АПОКАЛИПСИС", price: "35", priceSuffix: "₽", desc: "Шесть случайных ивентов подряд.", popular: false, features: [], link: "https://donationalerts.com/" },
+                { type: "event", icon: "💣", image: "", title: "ЦЕПНАЯ БОМБА", price: "37", priceSuffix: "₽", desc: "Восемь зарядов. Восемь взрывов.", popular: false, features: [], link: "https://donationalerts.com/" },
+                { type: "event", icon: "🌍", image: "", title: "Глобальный телепорт", price: "49", priceSuffix: "₽", desc: "Стример телепортируется в случайную точку мира.", popular: false, features: [], link: "https://donationalerts.com/" },
+                { type: "event", icon: "🧟", image: "", title: "Зомби в незерите", price: "50", priceSuffix: "₽", desc: "Зомби в незеритовой броне атакует!", popular: false, features: [], link: "https://donationalerts.com/" },
+                { type: "event", icon: "🕷️", image: "", title: "Король пауков", price: "55", priceSuffix: "₽", desc: "Гигантский паук и его свита!", popular: false, features: [], link: "https://donationalerts.com/" },
+                { type: "event", icon: "🪙", image: "", title: "ВСЁ ИЛИ НИЧЕГО", price: "66", priceSuffix: "₽", desc: "50% — богатство богов. 50% — уничтожение.", popular: false, features: [], link: "https://donationalerts.com/" },
+                { type: "event", icon: "❄️", image: "", title: "ЛЕДЯНАЯ БОМБА", price: "65", priceSuffix: "₽", desc: "Взрыв замораживает всё вокруг.", popular: false, features: [], link: "https://donationalerts.com/" },
+                { type: "event", icon: "🔥", image: "", title: "ОГНЕННЫЙ ШТОРМ", price: "77", priceSuffix: "₽", desc: "Небо горит. Земля горит. Всё горит.", popular: false, features: [], link: "https://donationalerts.com/" },
+                { type: "event", icon: "🕳️", image: "", title: "БОМБА ПУСТОТЫ", price: "80", priceSuffix: "₽", desc: "30×30×20 исчезает. Остаётся бездна.", popular: false, features: [], link: "https://donationalerts.com/" },
+                { type: "event", icon: "☢️", image: "", title: "МИНИ-ЯДЕРКА", price: "99", priceSuffix: "₽", desc: "Радиация. Ударная волна. Ожоги.", popular: false, features: [], link: "https://donationalerts.com/" },
+                { type: "event", icon: "👻", image: "", title: "Спавн: Гаст", price: "149", priceSuffix: "₽", desc: "Призыв гаста, который атакует огненными шарами.", popular: false, features: [], link: "https://donationalerts.com/" },
+                { type: "event", icon: "💀", image: "", title: "БОМБА АПОКАЛИПСИСА", price: "160", priceSuffix: "₽", desc: "Полное уничтожение. Никто не выживет.", popular: true, features: [], link: "https://donationalerts.com/" }
+            ]
+        };
 
-        const grid = document.getElementById('ideas-grid');
-        const form = document.getElementById('idea-form');
-        const filters = document.getElementById('filters');
-        const toast = document.getElementById('toast');
-        const adminPanel = document.getElementById('admin-panel');
-        const yamlModal = document.getElementById('yaml-modal');
-        const yamlCode = document.getElementById('yaml-code');
-        const searchInput = document.getElementById('search');
-        const webhookModal = document.getElementById('webhook-modal');
+        let siteData = JSON.parse(localStorage.getItem('ether_chronicles_v2')) || JSON.parse(JSON.stringify(DEFAULT_DATA));
+        let ideas = JSON.parse(localStorage.getItem('ether_ideas')) || [];
+        let userVotes = JSON.parse(localStorage.getItem('ether_votes')) || {};
+        let webhookUrl = localStorage.getItem('ether_webhook') || '';
+        
+        let currentConstructorPage = 'home';
+        let editingBlockId = null;
+        let currentShopFilter = 'all'; // Фильтр для магазина
 
-        function saveData() { localStorage.setItem('streamchaos_ideas_v3', JSON.stringify(ideas)); }
-        function showToast(msg) { toast.textContent = msg; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 3000); }
-        function escapeHtml(text) { const div = document.createElement('div'); div.innerText = text; return div.innerHTML; }
-        function timeAgo(ts) {
-            const diff = Date.now() - ts; const mins = Math.floor(diff / 60000);
-            if (mins < 1) return 'только что'; if (mins < 60) return mins + ' мин. назад';
-            const hours = Math.floor(mins / 60); if (hours < 24) return hours + ' ч. назад';
-            return Math.floor(hours / 24) + ' дн. назад';
+        // --- Тема ---
+        function applyTheme() {
+            document.documentElement.style.setProperty('--accent-main', siteData.theme.accent);
+        }
+        function updateThemeColor(color) {
+            siteData.theme.accent = color;
+            applyTheme();
         }
 
-        function render() {
-            let filtered = ideas.filter(i => {
-                const matchCat = currentFilter === 'all' || i.category === currentFilter;
-                const matchSearch = i.title.toLowerCase().includes(searchQuery) || i.author.toLowerCase().includes(searchQuery);
-                return matchCat && matchSearch;
-            });
+        // --- Рендер страниц ---
+        function renderPages() {
+            renderPage('home', 'page-container-home');
+            renderPage('shop', 'page-container-shop');
+        }
+
+        function renderPage(pageId, containerId) {
+            const container = document.getElementById(containerId);
+            if(!container) return;
+            container.innerHTML = '';
             
-            if (currentSort === 'new') filtered.sort((a, b) => b.timestamp - a.timestamp);
-            else if (currentSort === 'top') filtered.sort((a, b) => b.upvotes - a.upvotes);
-            filtered.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
-
-            grid.innerHTML = '';
-            if (filtered.length === 0) {
-                grid.innerHTML = `<div class="empty-state"><div>👻</div>Ничего не найдено</div>`;
-                return;
-            }
-
-            filtered.forEach(idea => {
-                const isVoted = userVotes[idea.id];
-                const card = document.createElement('div');
-                card.className = `idea-card ${idea.pinned ? 'pinned' : ''} status-${idea.status || 'new'}`;
-                
-                let adminHtml = '';
-                if (isAdmin) {
-                    adminHtml = `
-                        <div class="admin-controls active">
-                            <button onclick="togglePin('${idea.id}')">${idea.pinned ? 'Открепить' : 'Закрепить'}</button>
-                            <button class="status-btn ${idea.status==='new'?'active':''}" onclick="setStatus('${idea.id}','new')">Новая</button>
-                            <button class="status-btn ${idea.status==='in_progress'?'active':''}" onclick="setStatus('${idea.id}','in_progress')">В работе</button>
-                            <button class="status-btn ${idea.status==='implemented'?'active':''}" onclick="setStatus('${idea.id}','implemented')">Готово</button>
-                            <button class="del" onclick="deleteIdea('${idea.id}')">Удалить</button>
+            siteData.pages[pageId].forEach(block => {
+                let el = null;
+                if(block.type === 'hero') {
+                    el = document.createElement('div');
+                    el.className = 'block-hero';
+                    let imgHtml = block.data.image ? `<img src="${block.data.image}" class="hero-img" alt="Hero Image">` : '';
+                    let link1 = block.data.url1.startsWith('tab:') ? `javascript:switchTab('${block.data.url1.split(':')[1]}')` : block.data.url1;
+                    let link2 = block.data.url2.startsWith('tab:') ? `javascript:switchTab('${block.data.url2.split(':')[1]}')` : block.data.url2;
+                    el.innerHTML = `
+                        <div class="hero-badge">✦ Интерактивный Minecraft-стрим</div>
+                        <div class="hero-title">${block.data.title}</div>
+                        <div class="hero-desc">${block.data.desc}</div>
+                        ${imgHtml}
+                        <div class="hero-btns">
+                            <a href="${link1}" class="btn btn-primary">${block.data.btn1}</a>
+                            <a href="${link2}" class="btn btn-outline">${block.data.btn2}</a>
                         </div>
                     `;
+                } else if (block.type === 'features') {
+                    el = document.createElement('div');
+                    el.className = 'block-features';
+                    let itemsHtml = block.data.items.map(i => {
+                        let imgHtml = i.image ? `<img src="${i.image}" class="feature-img" alt="${i.title}">` : '';
+                        let iconHtml = (!i.image && i.icon) ? `<div class="feature-icon">${i.icon}</div>` : '';
+                        return `
+                        <div class="feature-card">
+                            ${imgHtml}
+                            ${iconHtml}
+                            <h3>${i.title}</h3>
+                            <p>${i.desc}</p>
+                        </div>
+                    `}).join('');
+                    el.innerHTML = `<h2 class="section-title">${block.data.title}</h2><div class="features-grid">${itemsHtml}</div>`;
+                } else if (block.type === 'text') {
+                    el = document.createElement('div');
+                    el.className = 'block-text';
+                    el.innerHTML = `<h2 class="section-title">${block.data.title}</h2><p>${block.data.content}</p>`;
+                } else if (block.type === 'shop') {
+                    el = document.createElement('div');
+                    el.className = 'block-shop';
+                    
+                    // Фильтры магазина
+                    let filtersHtml = `
+                        <div style="text-align:center; margin-bottom:40px;">
+                            <h1 class="section-title">${block.data.title}</h1>
+                            <p style="color:var(--text-muted); margin-bottom:20px;">${block.data.desc}</p>
+                            <div class="shop-filters">
+                                <button class="shop-filter-btn ${currentShopFilter==='all'?'active':''}" onclick="setShopFilter('all')">Все</button>
+                                <button class="shop-filter-btn ${currentShopFilter==='priv'?'active':''}" onclick="setShopFilter('priv')">Привилегии</button>
+                                <button class="shop-filter-btn ${currentShopFilter==='event'?'active':''}" onclick="setShopFilter('event')">Донат-ивенты</button>
+                            </div>
+                        </div>
+                    `;
+
+                    let itemsHtml = siteData.shopItems.filter(item => currentShopFilter === 'all' || item.type === currentShopFilter).map(item => {
+                        let imgHtml = item.image ? `<img src="${item.image}" class="shop-img" alt="${item.title}">` : `<div class="shop-icon">${item.icon}</div>`;
+                        let typeClass = item.type === 'event' ? 'event' : 'priv';
+                        let popClass = item.popular && item.type !== 'event' ? 'popular' : ''; // На ивентах не пишем "Популярно", если это не задано вручную
+
+                        // Если это ивент, убираем список фич, чтобы не загромождать
+                        let featuresHtml = (item.type !== 'event' && item.features && item.features.length > 0) 
+                            ? `<ul class="shop-features">${item.features.map(f => `<li>${f}</li>`).join('')}</ul>` 
+                            : '';
+
+                        return `
+                        <div class="shop-card ${typeClass} ${popClass}">
+                            ${imgHtml}
+                            <div class="shop-title">${item.title}</div>
+                            <div class="shop-price">${item.price} <small>${item.priceSuffix}</small></div>
+                            <div class="shop-desc">${item.desc}</div>
+                            ${featuresHtml}
+                            <a href="${item.link}" target="_blank" class="buy-btn">Оплатить</a>
+                        </div>
+                    `}).join('');
+                    
+                    el.innerHTML = `${filtersHtml}<div class="shop-grid">${itemsHtml}</div>`;
                 }
+                if(el) container.appendChild(el);
+            });
+        }
 
-                let statusText = idea.status === 'in_progress' ? 'В работе' : idea.status === 'implemented' ? 'Реализовано' : 'Новая';
-                let statusBadge = idea.status !== 'new' ? `<span class="status-badge">${statusText}</span>` : '';
-                
-                // Кнопка YAML только для админа
-                let yamlBtn = isAdmin ? `<button class="action-btn" onclick="openYaml('${idea.id}')" title="Скопировать YAML">🔗</button>` : '';
+        function setShopFilter(filter) {
+            currentShopFilter = filter;
+            renderPages();
+        }
 
+        // --- Вкладки ---
+        function switchTab(tabId) {
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-pane').forEach(s => s.classList.remove('active'));
+            document.querySelector(`.nav-btn[data-tab="${tabId}"]`).classList.add('active');
+            document.getElementById('tab-' + tabId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+        // --- Утилиты ---
+        function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3000); }
+        function escapeHtml(text) { const d = document.createElement('div'); d.innerText = text; return d.innerHTML; }
+
+        // --- Загрузка изображений ---
+        function handleImageUpload(e, callback) {
+            const file = e.target.files[0];
+            if (!file) return;
+            if (file.size > 2 * 1024 * 1024) { alert('Файл слишком большой! Максимум 2 МБ.'); return; }
+            const reader = new FileReader();
+            reader.onload = (ev) => callback(ev.target.result);
+            reader.readAsDataURL(file);
+        }
+
+        // --- Конструктор ---
+        document.getElementById('btn-constructor').addEventListener('click', () => {
+            document.getElementById('theme-color-picker').value = siteData.theme.accent;
+            currentConstructorPage = 'home';
+            document.querySelectorAll('.page-select-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.page-select-btn')[0].classList.add('active');
+            renderConstructorBlocks();
+            document.getElementById('constructor-modal').classList.add('show');
+        });
+
+        function selectConstructorPage(page, btn) {
+            currentConstructorPage = page;
+            document.querySelectorAll('.page-select-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderConstructorBlocks();
+        }
+
+        function renderConstructorBlocks() {
+            const list = document.getElementById('block-list');
+            list.innerHTML = '';
+            siteData.pages[currentConstructorPage].forEach((block, index) => {
+                const div = document.createElement('div');
+                div.className = 'block-list-item';
+                let typeName = { hero: 'Заголовок (Hero)', features: 'Сетка карточек', text: 'Текст', shop: 'Магазин' }[block.type];
+                div.innerHTML = `
+                    <span>${index + 1}. ${typeName}</span>
+                    <div class="block-actions">
+                        <button onclick="moveBlock(${index}, -1)" title="Вверх">↑</button>
+                        <button onclick="moveBlock(${index}, 1)" title="Вниз">↓</button>
+                        <button onclick="editBlock('${block.id}')" title="Редактировать">✏️</button>
+                        <button class="del" onclick="deleteBlock(${index})" title="Удалить">🗑</button>
+                    </div>
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        function moveBlock(index, dir) {
+            const blocks = siteData.pages[currentConstructorPage];
+            if (index + dir < 0 || index + dir >= blocks.length) return;
+            const temp = blocks[index];
+            blocks[index] = blocks[index + dir];
+            blocks[index + dir] = temp;
+            renderConstructorBlocks();
+        }
+
+        function deleteBlock(index) {
+            if(!confirm('Удалить этот блок?')) return;
+            siteData.pages[currentConstructorPage].splice(index, 1);
+            renderConstructorBlocks();
+        }
+
+        function addNewBlock() {
+            const type = document.getElementById('new-block-type').value;
+            const id = Date.now().toString(36);
+            let data = {};
+            if(type === 'hero') data = { title: "Новый заголовок", desc: "Описание", image: "", btn1: "Кнопка 1", url1: "tab:ideas", btn2: "Кнопка 2", url2: "tab:shop" };
+            if(type === 'features') data = { title: "Новая секция", items: [{ icon: "⭐", image: "", title: "Заголовок", desc: "Описание" }] };
+            if(type === 'text') data = { title: "Текстовый блок", content: "Текст..." };
+            if(type === 'shop') data = { title: "Магазин", desc: "Описание" };
+            
+            siteData.pages[currentConstructorPage].push({ id, type, data });
+            renderConstructorBlocks();
+            showToast('Блок добавлен');
+        }
+
+        // --- Редактирование блока ---
+        function editBlock(id) {
+            const block = siteData.pages[currentConstructorPage].find(b => b.id === id);
+            if(!block) return;
+            editingBlockId = id;
+            
+            const body = document.getElementById('block-edit-body');
+            body.innerHTML = '';
+            document.getElementById('block-edit-title').innerText = 'Редактирование: ' + block.type;
+
+            if(block.type === 'hero') {
+                body.innerHTML = `
+                    <div class="edit-group"><label>Заголовок (можно HTML)</label><input type="text" id="eb-title" value="${escapeHtml(block.data.title)}"></div>
+                    <div class="edit-group"><label>Описание</label><textarea id="eb-desc">${escapeHtml(block.data.desc)}</textarea></div>
+                    <div class="edit-group">
+                        <label>Изображение (Главная)</label>
+                        <input type="file" accept="image/*" onchange="handleImageUpload(event, (base64) => { block.data.image = base64; showToast('Картинка загружена!'); })">
+                        <small style="color:var(--text-muted); font-size:11px; display:block; margin-top:5px;">Если не хотите менять — оставьте пустым.</small>
+                    </div>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px;">
+                        <div class="edit-group"><label>Текст кнопки 1</label><input type="text" id="eb-btn1" value="${block.data.btn1}"></div>
+                        <div class="edit-group"><label>Ссылка 1 (или tab:ideas / tab:shop)</label><input type="text" id="eb-url1" value="${block.data.url1}"></div>
+                    </div>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px;">
+                        <div class="edit-group"><label>Текст кнопки 2</label><input type="text" id="eb-btn2" value="${block.data.btn2}"></div>
+                        <div class="edit-group"><label>Ссылка 2</label><input type="text" id="eb-url2" value="${block.data.url2}"></div>
+                    </div>
+                `;
+            } else if (block.type === 'features') {
+                let itemsHtml = block.data.items.map((item, i) => `
+                    <div class="feature-edit-item">
+                        <button class="del-item-btn" onclick="removeFeatureItem(${i})">X</button>
+                        <div class="edit-group"><label>Иконка (если нет картинки)</label><input type="text" value="${item.icon}" oninput="updateFeature(${i}, 'icon', this.value)"></div>
+                        <div class="edit-group">
+                            <label>Картинка карточки</label>
+                            <input type="file" accept="image/*" onchange="handleImageUpload(event, (base64) => { updateFeature(${i}, 'image', base64); showToast('Картинка загружена!'); })">
+                        </div>
+                        <div class="edit-group"><label>Заголовок</label><input type="text" value="${item.title}" oninput="updateFeature(${i}, 'title', this.value)"></div>
+                        <div class="edit-group"><label>Описание</label><textarea oninput="updateFeature(${i}, 'desc', this.value)">${item.desc}</textarea></div>
+                    </div>
+                `).join('');
+                body.innerHTML = `
+                    <div class="edit-group"><label>Общий заголовок секции</label><input type="text" id="eb-feat-title" value="${block.data.title}"></div>
+                    <div id="features-edit-list">${itemsHtml}</div>
+                    <button class="btn btn-outline" style="width:100%;" onclick="addFeatureItem()">+ Добавить карточку</button>
+                `;
+            } else if (block.type === 'text') {
+                body.innerHTML = `
+                    <div class="edit-group"><label>Заголовок</label><input type="text" id="eb-text-title" value="${block.data.title}"></div>
+                    <div class="edit-group"><label>Текст</label><textarea id="eb-text-content" style="height:150px;">${block.data.content}</textarea></div>
+                `;
+            } else if (block.type === 'shop') {
+                body.innerHTML = `
+                    <div class="edit-group"><label>Заголовок магазина</label><input type="text" id="eb-shop-title" value="${block.data.title}"></div>
+                    <div class="edit-group"><label>Описание</label><input type="text" id="eb-shop-desc" value="${block.data.desc}"></div>
+                    <hr style="border-color:var(--border-color); margin:20px 0;">
+                    <h4 style="margin-bottom:10px;">Товары</h4>
+                    <div id="shop-items-edit"></div>
+                    <button class="btn btn-outline" style="width:100%;" onclick="addShopItem()">+ Добавить товар</button>
+                `;
+                renderShopEditorItems();
+            }
+            document.getElementById('block-edit-modal').classList.add('show');
+        }
+
+        function applyBlockEdit() {
+            const block = siteData.pages[currentConstructorPage].find(b => b.id === editingBlockId);
+            if(!block) return;
+            
+            if(block.type === 'hero') {
+                block.data.title = document.getElementById('eb-title').value;
+                block.data.desc = document.getElementById('eb-desc').value;
+                block.data.btn1 = document.getElementById('eb-btn1').value;
+                block.data.url1 = document.getElementById('eb-url1').value;
+                block.data.btn2 = document.getElementById('eb-btn2').value;
+                block.data.url2 = document.getElementById('eb-url2').value;
+            } else if (block.type === 'features') {
+                block.data.title = document.getElementById('eb-feat-title').value;
+            } else if (block.type === 'text') {
+                block.data.title = document.getElementById('eb-text-title').value;
+                block.data.content = document.getElementById('eb-text-content').value;
+            } else if (block.type === 'shop') {
+                block.data.title = document.getElementById('eb-shop-title').value;
+                block.data.desc = document.getElementById('eb-shop-desc').value;
+            }
+            
+            document.getElementById('block-edit-modal').classList.remove('show');
+            showToast('Блок обновлен. Не забудьте сохранить!');
+        }
+
+        function updateFeature(index, key, val) {
+            const block = siteData.pages[currentConstructorPage].find(b => b.id === editingBlockId);
+            block.data.items[index][key] = val;
+        }
+        function addFeatureItem() {
+            const block = siteData.pages[currentConstructorPage].find(b => b.id === editingBlockId);
+            block.data.items.push({ icon: "⭐", image: "", title: "Новая карточка", desc: "Описание" });
+            editBlock(editingBlockId);
+        }
+        function removeFeatureItem(index) {
+            const block = siteData.pages[currentConstructorPage].find(b => b.id === editingBlockId);
+            block.data.items.splice(index, 1);
+            editBlock(editingBlockId);
+        }
+
+        // Вспомогательные для магазина
+        function renderShopEditorItems() {
+            const container = document.getElementById('shop-items-edit');
+            if(!container) return;
+            container.innerHTML = '';
+            siteData.shopItems.forEach((item, i) => {
+                const div = document.createElement('div');
+                div.className = 'shop-edit-item';
+                div.innerHTML = `
+                    <button class="del-item-btn" onclick="removeShopItem(${i})">X</button>
+                    <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:10px; margin-bottom:10px;">
+                        <div class="edit-group" style="margin:0;">
+                            <label>Категория</label>
+                            <select onchange="updateShopData(${i}, 'type', this.value)">
+                                <option value="priv" ${item.type==='priv'?'selected':''}>Привилегия</option>
+                                <option value="event" ${item.type==='event'?'selected':''}>Донат-ивент</option>
+                            </select>
+                        </div>
+                        <div class="edit-group" style="margin:0;"><label>Иконка (эмодзи)</label><input type="text" value="${item.icon}" oninput="updateShopData(${i}, 'icon', this.value)"></div>
+                        <div class="edit-group" style="margin:0;"><label>Популярное (true/false)</label><input type="text" value="${item.popular}" oninput="updateShopData(${i}, 'popular', this.value === 'true')"></div>
+                    </div>
+                    <div class="edit-group">
+                        <label>Картинка товара</label>
+                        <input type="file" accept="image/*" onchange="handleImageUpload(event, (base64) => { updateShopData(${i}, 'image', base64); showToast('Картинка загружена!'); })">
+                    </div>
+                    <div class="edit-group"><label>Название</label><input type="text" value="${item.title}" oninput="updateShopData(${i}, 'title', this.value)"></div>
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                        <div class="edit-group"><label>Цена</label><input type="text" value="${item.price}" oninput="updateShopData(${i}, 'price', this.value)"></div>
+                        <div class="edit-group"><label>Суффикс</label><input type="text" value="${item.priceSuffix}" oninput="updateShopData(${i}, 'priceSuffix', this.value)"></div>
+                    </div>
+                    <div class="edit-group"><label>Описание</label><textarea oninput="updateShopData(${i}, 'desc', this.value)">${item.desc}</textarea></div>
+                    <div class="edit-group"><label>Ссылка на оплату</label><input type="text" value="${item.link}" oninput="updateShopData(${i}, 'link', this.value)"></div>
+                    <div class="edit-group"><label>Фичи (с новой строки, работает только для привилегий)</label><textarea oninput="updateShopData(${i}, 'features', this.value.split('\\n'))">${(item.features||[]).join('\n')}</textarea></div>
+                `;
+                container.appendChild(div);
+            });
+        }
+        function updateShopData(index, key, val) { siteData.shopItems[index][key] = val; }
+        function addShopItem() { siteData.shopItems.push({ type: "event", icon: "🎁", image: "", title: "Новый товар", price: "100", priceSuffix: "₽", desc: "Описание", popular: false, features: [], link: "#" }); renderShopEditorItems(); }
+        function removeShopItem(index) { siteData.shopItems.splice(index, 1); renderShopEditorItems(); }
+
+        // --- Сохранение ---
+        function saveConstructor() {
+            localStorage.setItem('ether_chronicles_v2', JSON.stringify(siteData));
+            applyTheme();
+            renderPages();
+            document.getElementById('constructor-modal').classList.remove('show');
+            showToast('Сайт успешно обновлен!');
+        }
+
+        // --- Админка ---
+        let isAdmin = false;
+        document.getElementById('admin-toggle').addEventListener('click', () => {
+            if (isAdmin) { isAdmin = false; document.getElementById('admin-panel').classList.remove('active'); renderIdeas(); }
+            else {
+                const pass = prompt('Пароль стримера:');
+                if (pass === 'admin') { isAdmin = true; document.getElementById('admin-panel').classList.add('active'); renderIdeas(); }
+                else if (pass !== null) alert('Неверный пароль!');
+            }
+        });
+
+        // --- Идеи ---
+        function saveData() { localStorage.setItem('ether_ideas', JSON.stringify(ideas)); }
+        function timeAgo(ts) { const d = Date.now() - ts; const m = Math.floor(d/60000); if(m<1)return 'только что'; if(m<60)return m+' мин. назад'; const h=Math.floor(m/60); if(h<24)return h+' ч. назад'; return Math.floor(h/24)+' дн. назад'; }
+        function getCatName(c) { const m = { danger: 'Опасно', fun: 'Весело', helpful: 'Полезно', chaos: 'Хаос', donate: 'Донат' }; return m[c] || c; }
+
+        function renderIdeas() {
+            const grid = document.getElementById('ideas-grid');
+            grid.innerHTML = '';
+            ideas.sort((a, b) => b.timestamp - a.timestamp).sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+            
+            let search = document.getElementById('search').value.toLowerCase();
+            let filter = document.querySelector('.filter-btn.active').dataset.filter;
+
+            ideas.filter(i => (filter === 'all' || i.category === filter) && (i.title.toLowerCase().includes(search) || i.author.toLowerCase().includes(search))).forEach(idea => {
+                const card = document.createElement('div');
+                card.className = `idea-card ${idea.pinned ? 'pinned' : ''}`;
+                let adminHtml = isAdmin ? `<div class="admin-controls active"><button onclick="togglePin('${idea.id}')">${idea.pinned ? 'Открепить' : 'Закрепить'}</button><button class="del" onclick="deleteIdea('${idea.id}')">Удалить</button></div>` : '';
                 card.innerHTML = `
-                    <div class="card-header">
-                        <div class="card-title">${escapeHtml(idea.title)}</div>
-                        <div class="badges">
-                            <span class="badge ${idea.category}">${getCatName(idea.category)}</span>
-                            ${statusBadge}
-                        </div>
-                    </div>
-                    <div class="card-desc">${escapeHtml(idea.desc)}</div>
-                    <div class="card-meta">
-                        <span class="cost-tag">💰 ${idea.cost} очков</span>
-                    </div>
-                    <div class="card-footer">
-                        <div class="author">от <span>${escapeHtml(idea.author)}</span> • ${timeAgo(idea.timestamp)}</div>
-                        <div class="actions">
-                            ${yamlBtn}
-                            <button class="action-btn upvote ${isVoted ? 'active' : ''}" onclick="upvote('${idea.id}')">👍 ${idea.upvotes}</button>
-                        </div>
-                    </div>
+                    <div class="idea-header"><div class="idea-title">${escapeHtml(idea.title)}</div><span class="badge ${idea.category}">${getCatName(idea.category)}</span></div>
+                    <div class="idea-desc">${escapeHtml(idea.desc)}</div>
+                    <div class="idea-meta"><span class="cost-tag">💰 ${idea.cost} очков</span></div>
+                    <div class="idea-footer"><div class="idea-author">от <span>${escapeHtml(idea.author)}</span> • ${timeAgo(idea.timestamp)}</div><div class="idea-actions"><button class="action-btn upvote" onclick="upvote('${idea.id}')">👍 ${idea.upvotes}</button></div></div>
                     ${adminHtml}
                 `;
                 grid.appendChild(card);
             });
         }
+        function togglePin(id) { const i = ideas.find(x => x.id === id); if (i) { i.pinned = !i.pinned; saveData(); renderIdeas(); } }
+        function deleteIdea(id) { if (confirm('Удалить?')) { ideas = ideas.filter(i => i.id !== id); saveData(); renderIdeas(); } }
+        function upvote(id) { const i = ideas.find(x => x.id === id); if (i) { i.upvotes++; saveData(); renderIdeas(); } }
 
-        function getCatName(c) { const m = { danger: 'Опасно', fun: 'Весело', helpful: 'Полезно', chaos: 'Хаос', donate: 'Донат' }; return m[c] || c; }
-
-        form.addEventListener('submit', (e) => {
+        document.getElementById('idea-form').addEventListener('submit', (e) => {
             e.preventDefault();
-            const newIdea = {
-                id: Date.now().toString(36) + Math.random().toString(36).substr(2),
-                author: document.getElementById('author').value.trim(),
-                title: document.getElementById('title').value.trim(),
-                desc: document.getElementById('desc').value.trim(),
-                category: document.getElementById('category').value,
-                cost: parseInt(document.getElementById('cost').value) || 50,
-                upvotes: 0, timestamp: Date.now(), pinned: false, status: 'new'
-            };
-            ideas.push(newIdea); saveData(); form.reset();
-            document.getElementById('cost').value = 50;
-            
-            // Отправка в Discord, если настроен Webhook
-            if (webhookUrl) {
-                fetch(webhookUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        content: `💡 **Новая идея от ${newIdea.author}**\n**Название:** ${newIdea.title}\n**Категория:** ${getCatName(newIdea.category)} | **Цена:** ${newIdea.cost}\n**Описание:** ${newIdea.desc}`
-                    })
-                }).catch(err => console.error('Webhook error:', err));
-            }
-
-            showToast('Идея успешно отправлена!'); render();
+            ideas.push({ id: Date.now().toString(), author: document.getElementById('author').value, title: document.getElementById('title').value, desc: document.getElementById('desc').value, category: document.getElementById('category').value, cost: +document.getElementById('cost').value, upvotes: 0, timestamp: Date.now(), pinned: false });
+            saveData(); e.target.reset(); renderIdeas(); showToast('Идея отправлена!');
+            if (webhookUrl) { fetch(webhookUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: `💡 **Новая идея от ${document.getElementById('author').value}**\n**Название:** ${document.getElementById('title').value}\n**Категория:** ${document.getElementById('category').value}` }) }).catch(err => console.error(err)); }
         });
 
-        function upvote(id) {
-            if (userVotes[id]) { showToast('Вы уже голосовали!'); return; }
-            const idea = ideas.find(i => i.id === id);
-            if (idea) { idea.upvotes++; userVotes[id] = true; localStorage.setItem('streamchaos_votes_v3', JSON.stringify(userVotes)); saveData(); render(); }
-        }
-
-        filters.addEventListener('click', (e) => {
+        document.getElementById('filters').addEventListener('click', (e) => {
             if (e.target.classList.contains('filter-btn')) {
                 document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-                e.target.classList.add('active'); currentFilter = e.target.dataset.filter; render();
+                e.target.classList.add('active'); renderIdeas();
             }
         });
-        
-        searchInput.addEventListener('input', (e) => { searchQuery = e.target.value.toLowerCase(); render(); });
+        document.getElementById('search').addEventListener('input', renderIdeas);
 
-        document.getElementById('admin-toggle').addEventListener('click', () => {
-            if (isAdmin) toggleAdmin();
-            else {
-                const pass = prompt('Пароль стримера:');
-                if (pass === 'admin') { isAdmin = true; adminPanel.classList.add('active'); showToast('Админка включена'); render(); }
-                else if (pass !== null) alert('Неверный пароль!');
-            }
-        });
-
-        function toggleAdmin() { isAdmin = false; adminPanel.classList.remove('active'); render(); }
-        function deleteIdea(id) { if (confirm('Удалить?')) { ideas = ideas.filter(i => i.id !== id); saveData(); render(); } }
-        function togglePin(id) { const i = ideas.find(x => x.id === id); if (i) { i.pinned = !i.pinned; saveData(); render(); } }
-        function setStatus(id, status) { const i = ideas.find(x => x.id === id); if (i) { i.status = status; saveData(); render(); } }
-        document.getElementById('clear-all-btn').addEventListener('click', () => { if (confirm('ВСЁ УДАЛИТЬ?')) { ideas = []; saveData(); render(); } });
-
-        // Webhook настройки
-        document.getElementById('webhook-btn').addEventListener('click', () => {
-            document.getElementById('webhook-url').value = webhookUrl;
-            webhookModal.classList.add('show');
-        });
-
-        function saveWebhook() {
-            webhookUrl = document.getElementById('webhook-url').value.trim();
-            localStorage.setItem('streamchaos_webhook', webhookUrl);
-            webhookModal.classList.remove('show');
-            showToast(webhookUrl ? 'Webhook сохранен!' : 'Webhook отключен');
-        }
-
-        function openYaml(id) {
-            const i = ideas.find(x => x.id === id);
-            if (!i) return;
-
-            let safeId = i.title.toLowerCase().replace(/[^a-z0-9_]/g, '_');
-            if (!safeId || safeId === '_') safeId = 'custom_event_' + i.id;
-
-            let effects = `    - type: "broadcast_msg"\n      text: "§8[§c!§8] §7Ивент от ${i.author}: §e${i.title}"\n`;
-            
-            if (i.category === 'danger') effects += `    - type: "spawn_aggressive_mob"\n      mob: "ZOMBIE"\n      amount: 1\n      radius: 5\n`;
-            else if (i.category === 'helpful') effects += `    - type: "apply_potion_radius"\n      effect: "REGENERATION"\n      duration: 200\n      amplifier: 1\n`;
-            else if (i.category === 'chaos') effects += `    - type: "absolute_chaos"\n`;
-            else if (i.category === 'donate') effects += `    - type: "give_custom_item"\n      item: "DIAMOND"\n      amount: 16\n`;
-            else effects += `    - type: "spawn_fireworks_all"\n`;
-
-            effects += `    # ДОБАВЬТЕ СВОИ ЭФФЕКТЫ ЗДЕСЬ\n`;
-
-            const yaml = `  ${safeId}:\n    name: "${i.title}"\n    description: "${i.desc}"\n    category: "${i.category}"\n    titleColor: "YELLOW"\n    cost: ${i.cost}\n    enabled: true\n    server-safe: false\n    effects:\n${effects}`;
-
-            yamlCode.value = yaml;
-            yamlModal.classList.add('show');
-        }
-
-        function copyYaml() { yamlCode.select(); document.execCommand('copy'); showToast('Код скопирован!'); yamlModal.classList.remove('show'); }
-
-        render();
+        // --- Инициализация ---
+        applyTheme();
+        renderPages();
+        renderIdeas();
     </script>
 </body>
 </html>
