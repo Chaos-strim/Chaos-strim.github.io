@@ -110,7 +110,7 @@
         .block-text p { color: var(--text-muted); font-size: 16px; line-height: 1.8; max-width: 800px; margin: 0 auto; }
 
         /* --- Магазин --- */
-        .shop-filters { display: flex; justify-content: center; gap: 10px; margin-bottom: 40px; }
+        .shop-filters { display: flex; justify-content: center; gap: 10px; margin-bottom: 40px; flex-wrap: wrap; }
         .shop-filter-btn { background: transparent; border: 1px solid var(--border-color); color: var(--text-muted); padding: 10px 24px; border-radius: 30px; cursor: pointer; font-weight: 600; transition: 0.3s; }
         .shop-filter-btn:hover { border-color: #fff; color: #fff; }
         .shop-filter-btn.active { background: var(--accent-main); border-color: var(--accent-main); color: #fff; box-shadow: 0 0 15px rgba(255, 51, 51, 0.3); }
@@ -375,7 +375,16 @@
     <footer><p>© 2026 Хроники Эфира. Не связан с Mojang Studios и Microsoft.</p></footer>
 
     <script>
-        // --- Данные по умолчанию (в точности как на скриншотах) ---
+        // ==========================================
+        // НАСТРОЙКА БЕЗОПАСНОСТИ
+        // .
+        // Текущий пароль: ..... (в  это =)
+        // Чтобы сменить пароль: зайдите на .org, введите новый пароль, 
+        // с
+        // ==========================================
+        const ADMIN_PASSWORD = "YWRtaW4="; 
+
+        // --- Данные по умолчанию ---
         const DEFAULT_DATA = {
             theme: { accent: "#ff3333" },
             pages: {
@@ -425,10 +434,10 @@
             ]
         };
 
-        let siteData = JSON.parse(localStorage.getItem('ether_chronicles_v4')) || JSON.parse(JSON.stringify(DEFAULT_DATA));
-        let ideas = JSON.parse(localStorage.getItem('ether_ideas_v4')) || [];
-        let userVotes = JSON.parse(localStorage.getItem('ether_votes_v4')) || {}; 
-        let webhookUrl = localStorage.getItem('ether_webhook_v4') || '';
+        let siteData = JSON.parse(localStorage.getItem('ether_chronicles_v5')) || JSON.parse(JSON.stringify(DEFAULT_DATA));
+        let ideas = JSON.parse(localStorage.getItem('ether_ideas_v5')) || [];
+        let userVotes = JSON.parse(localStorage.getItem('ether_votes_v5')) || {}; 
+        let webhookUrl = localStorage.getItem('ether_webhook_v5') || '';
         
         let currentConstructorPage = 'home';
         let editingBlockId = null;
@@ -584,7 +593,7 @@
         function resetSiteData() {
             if(confirm('Сбросить все настройки сайта до заводских (как на скриншотах)? Ваши текущие изменения будут удалены.')) {
                 siteData = JSON.parse(JSON.stringify(DEFAULT_DATA));
-                localStorage.setItem('ether_chronicles_v4', JSON.stringify(siteData));
+                localStorage.setItem('ether_chronicles_v5', JSON.stringify(siteData));
                 applyTheme();
                 renderPages();
                 renderConstructorBlocks();
@@ -629,7 +638,7 @@
 
         function addNewBlock() {
             const type = document.getElementById('new-block-type').value;
-            const id = Date.now().toString(36);
+            const id = Date.now().toString(36) + Math.random().toString(36).substr(2, 5); // Защита от одинаковых ID
             let data = {};
             if(type === 'hero') data = { title: "Новый заголовок", desc: "Описание", image: "", btn1: "Кнопка 1", url1: "tab:ideas", btn2: "Кнопка 2", url2: "tab:shop" };
             if(type === 'features') data = { title: "Новая секция", items: [{ icon: "⭐", image: "", title: "Заголовок", desc: "Описание" }] };
@@ -788,7 +797,7 @@
 
         // --- Сохранение ---
         function saveConstructor() {
-            localStorage.setItem('ether_chronicles_v4', JSON.stringify(siteData));
+            localStorage.setItem('ether_chronicles_v5', JSON.stringify(siteData));
             applyTheme();
             renderPages();
             document.getElementById('constructor-modal').classList.remove('show');
@@ -808,13 +817,13 @@
             if (isAdmin) {
                 toggleAdmin();
             } else {
-                const pass = prompt('Пароль стримера:');
-                if (pass === 'admin') {
+                const pass = prompt('Введите код доступа:');
+                if (pass && btoa(pass) === ADMIN_PASSWORD) { // Проверка  пароля
                     isAdmin = true;
                     document.getElementById('admin-panel').classList.add('active');
                     renderIdeas();
                 } else if (pass !== null) {
-                    alert('Неверный пароль!');
+                    alert('Неверный код доступа!');
                 }
             }
         });
@@ -827,13 +836,13 @@
 
         function saveWebhook() {
             webhookUrl = document.getElementById('webhook-url').value.trim();
-            localStorage.setItem('ether_webhook_v4', webhookUrl);
+            localStorage.setItem('ether_webhook_v5', webhookUrl);
             document.getElementById('webhook-modal').classList.remove('show');
             showToast('Webhook сохранен!');
         }
 
         // --- Идеи ---
-        function saveData() { localStorage.setItem('ether_ideas_v4', JSON.stringify(ideas)); }
+        function saveData() { localStorage.setItem('ether_ideas_v5', JSON.stringify(ideas)); }
         function timeAgo(ts) { const d = Date.now() - ts; const m = Math.floor(d/60000); if(m<1)return 'только что'; if(m<60)return m+' мин. назад'; const h=Math.floor(m/60); if(h<24)return h+' ч. назад'; return Math.floor(h/24)+' дн. назад'; }
 
         function renderIdeas() {
@@ -844,7 +853,14 @@
             let search = document.getElementById('search').value.toLowerCase();
             let filter = document.querySelector('.filter-btn.active').dataset.filter;
 
-            ideas.filter(i => (filter === 'all' || i.category === filter) && (i.title.toLowerCase().includes(search) || i.author.toLowerCase().includes(search))).forEach(idea => {
+            const filtered = ideas.filter(i => (filter === 'all' || i.category === filter) && (i.title.toLowerCase().includes(search) || i.author.toLowerCase().includes(search)));
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div style="text-align:center; padding: 40px; color: var(--text-muted); grid-column: 1/-1;"><h3>👻 Здесь пока пусто</h3><p>Стань первым, кто предложит идею!</p></div>`;
+                return;
+            }
+
+            filtered.forEach(idea => {
                 const isVoted = userVotes[idea.id]; 
                 const card = document.createElement('div');
                 card.className = `idea-card ${idea.pinned ? 'pinned' : ''}`;
@@ -871,7 +887,7 @@
             if (i) { 
                 i.upvotes++; 
                 userVotes[id] = true; 
-                localStorage.setItem('ether_votes_v4', JSON.stringify(userVotes)); 
+                localStorage.setItem('ether_votes_v5', JSON.stringify(userVotes)); 
                 saveData(); 
                 renderIdeas(); 
             }
@@ -880,7 +896,6 @@
         document.getElementById('idea-form').addEventListener('submit', (e) => {
             e.preventDefault();
             
-            // ИСПРАВЛЕНИЕ БАГА: Сначала берем данные, потом очищаем форму
             const authorVal = document.getElementById('author').value;
             const titleVal = document.getElementById('title').value;
             const descVal = document.getElementById('desc').value;
@@ -896,7 +911,7 @@
             showToast('Идея отправлена!');
 
             if (webhookUrl) { 
-                const catName = getCatName(catVal); // Перевод категории на русский
+                const catName = getCatName(catVal);
                 fetch(webhookUrl, { 
                     method: 'POST', 
                     headers: { 'Content-Type': 'application/json' }, 
