@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="ru">
-<head>
+<html lang="ru" style="--accent-main: #ff3333;"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Хроники Эфира | Портал зрителя</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&amp;family=Unbounded:wght@600;800&amp;display=swap" rel="stylesheet">
     
     <style>
         :root {
             --accent-main: #ff3333; 
+            --accent-hover: #e62020;
             --bg-dark: #07090f;
             --bg-panel: #11141d;
-            --bg-card: rgba(25, 30, 45, 0.6);
+            --bg-card: rgba(25, 30, 45, 0.7);
             --border-color: rgba(255, 255, 255, 0.08);
-            --border-hover: rgba(255, 255, 255, 0.2);
+            --border-hover: rgba(255, 255, 255, 0.3);
             --text-main: #f1f5f9;
             --text-muted: #94a3b8;
             --accent-green: #10b981;
@@ -35,7 +35,11 @@
             display: flex;
             flex-direction: column;
             overflow-x: hidden;
-            background-image: radial-gradient(circle at 15% 50%, rgba(255, 51, 51, 0.05), transparent 30%), radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.05), transparent 30%);
+            /* Красивый глубокий фон с анимированным свечением */
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(255, 51, 51, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.08), transparent 40%);
+            background-attachment: fixed;
             transition: background-color 0.3s;
         }
 
@@ -62,7 +66,7 @@
             font-family: var(--font-body); font-size: 14px; font-weight: 600; transition: 0.3s;
         }
         .nav-btn:hover { color: #fff; background: rgba(255,255,255,0.05); }
-        .nav-btn.active { background: var(--accent-main); color: #fff; box-shadow: 0 0 15px rgba(255, 51, 51, 0.3); }
+        .nav-btn.active { background: var(--accent-main); color: #fff; box-shadow: 0 0 20px rgba(255, 51, 51, 0.4); }
 
         .header-actions { display: flex; align-items: center; gap: 15px; }
         .btn-admin { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 20px; transition: 0.3s; }
@@ -73,8 +77,8 @@
         #admin-panel.active { display: flex; animation: fadeIn 0.3s ease; }
         .admin-title { font-weight: 600; font-size: 14px; color: #fff; margin-right: auto; }
         .btn { padding: 10px 20px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; border: none; transition: 0.2s; font-family: var(--font-body); }
-        .btn-primary { background: var(--accent-main); color: #fff; }
-        .btn-primary:hover { background: #fff; color: #000; box-shadow: 0 0 15px rgba(255,255,255,0.4); }
+        .btn-primary { background: var(--accent-main); color: #fff; box-shadow: 0 4px 15px rgba(255, 51, 51, 0.3); }
+        .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255, 51, 51, 0.5); }
         .btn-outline { background: transparent; color: var(--text-muted); border: 1px solid var(--border-color); }
         .btn-outline:hover { color: #fff; border-color: #fff; }
         .btn-danger { background: rgba(239, 68, 68, 0.1); color: var(--accent-red); border: 1px solid rgba(239, 68, 68, 0.3); }
@@ -87,20 +91,20 @@
 
         /* --- Блоки --- */
         .block-hero { text-align: center; padding: 60px 0; }
-        .hero-badge { display: inline-block; padding: 6px 16px; background: rgba(255, 51, 51, 0.1); border: 1px solid var(--accent-main); color: var(--accent-main); border-radius: 20px; font-size: 12px; font-weight: 600; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px; }
+        .hero-badge { display: inline-block; padding: 6px 16px; background: rgba(255, 51, 51, 0.1); border: 1px solid var(--accent-main); color: var(--accent-main); border-radius: 20px; font-size: 12px; font-weight: 600; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 0 15px rgba(255, 51, 51, 0.2); }
         .hero-title { font-family: var(--font-head); font-size: 52px; font-weight: 800; line-height: 1.1; margin-bottom: 20px; }
-        .hero-title em { font-style: normal; color: var(--accent-main); text-shadow: 0 0 20px rgba(255, 51, 51, 0.4); }
+        .hero-title em { font-style: normal; color: var(--accent-main); text-shadow: 0 0 30px rgba(255, 51, 51, 0.6); }
         .hero-desc { font-size: 18px; color: var(--text-muted); max-width: 600px; margin: 0 auto 40px; line-height: 1.6; }
         .hero-btns { display: flex; gap: 15px; justify-content: center; }
         .hero-btns .btn { padding: 15px 32px; font-size: 15px; }
-        .hero-img { max-width: 100%; height: auto; border-radius: 20px; margin: 30px auto; display: block; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .hero-img { max-width: 100%; height: auto; border-radius: 20px; margin: 30px auto; display: block; box-shadow: 0 10px 40px rgba(0,0,0,0.6); }
 
         .block-features { padding: 40px 0; }
         .section-title { font-family: var(--font-head); font-size: 32px; text-align: center; margin-bottom: 40px; }
         .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
         .feature-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 30px; backdrop-filter: blur(10px); transition: 0.3s; }
-        .feature-card:hover { border-color: var(--border-hover); transform: translateY(-5px); }
-        .feature-icon { font-size: 32px; margin-bottom: 20px; }
+        .feature-card:hover { border-color: var(--border-hover); transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .feature-icon { font-size: 32px; margin-bottom: 20px; filter: drop-shadow(0 0 10px rgba(255,255,255,0.2)); }
         .feature-img { width: 100%; height: 180px; object-fit: cover; border-radius: 10px; margin-bottom: 20px; }
         .feature-card h3 { font-family: var(--font-head); font-size: 18px; margin-bottom: 10px; }
         .feature-card p { color: var(--text-muted); font-size: 14px; line-height: 1.5; }
@@ -113,20 +117,20 @@
         .shop-filters { display: flex; justify-content: center; gap: 10px; margin-bottom: 40px; flex-wrap: wrap; }
         .shop-filter-btn { background: transparent; border: 1px solid var(--border-color); color: var(--text-muted); padding: 10px 24px; border-radius: 30px; cursor: pointer; font-weight: 600; transition: 0.3s; }
         .shop-filter-btn:hover { border-color: #fff; color: #fff; }
-        .shop-filter-btn.active { background: var(--accent-main); border-color: var(--accent-main); color: #fff; box-shadow: 0 0 15px rgba(255, 51, 51, 0.3); }
+        .shop-filter-btn.active { background: var(--accent-main); border-color: var(--accent-main); color: #fff; box-shadow: 0 0 20px rgba(255, 51, 51, 0.4); }
 
         .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 25px; margin-top: 30px; }
         .shop-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 20px; padding: 30px; display: flex; flex-direction: column; transition: 0.3s; position: relative; overflow: hidden; backdrop-filter: blur(10px); }
-        .shop-card:hover { border-color: var(--border-hover); transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.4); }
+        .shop-card:hover { border-color: var(--border-hover); transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.6); }
         
-        .shop-card.popular { border-color: var(--accent-gold); box-shadow: 0 0 30px rgba(245, 158, 11, 0.15); }
+        .shop-card.popular { border-color: var(--accent-gold); box-shadow: 0 0 30px rgba(245, 158, 11, 0.2); }
         .shop-card.popular::before { content: "🔥 Популярно"; position: absolute; top: 0; right: 0; background: var(--accent-gold); color: #000; font-size: 11px; font-weight: 800; padding: 6px 15px; border-bottom-left-radius: 12px; }
         
-        .shop-card.event { border-color: rgba(255, 51, 51, 0.3); background: linear-gradient(180deg, rgba(30, 20, 25, 0.8) 0%, rgba(20, 20, 30, 0.6) 100%); }
+        .shop-card.event { border-color: rgba(255, 51, 51, 0.4); background: linear-gradient(180deg, rgba(40, 20, 25, 0.8) 0%, rgba(20, 20, 30, 0.7) 100%); }
         .shop-card.event::before { content: "⚡ Донат-ивент"; position: absolute; top: 0; right: 0; background: var(--accent-main); color: #fff; font-size: 11px; font-weight: 800; padding: 6px 15px; border-bottom-left-radius: 12px; }
 
         .shop-img { width: 100%; height: 140px; object-fit: contain; margin-bottom: 15px; background: rgba(0,0,0,0.2); border-radius: 12px; padding: 10px; }
-        .shop-icon { font-size: 40px; margin-bottom: 15px; }
+        .shop-icon { font-size: 40px; margin-bottom: 15px; filter: drop-shadow(0 0 10px rgba(255,255,255,0.2)); }
         .shop-title { font-family: var(--font-head); font-size: 20px; margin-bottom: 8px; }
         .shop-price { font-size: 26px; font-weight: 800; color: var(--accent-main); margin-bottom: 20px; display: flex; align-items: baseline; gap: 5px; }
         .shop-price small { font-size: 14px; color: var(--text-muted); font-weight: 400; }
@@ -136,19 +140,20 @@
         .shop-features li { font-size: 12px; color: #e2e8f0; margin-bottom: 10px; display: flex; align-items: flex-start; gap: 8px; line-height: 1.4; }
         .shop-features li::before { content: "✓"; color: var(--accent-green); font-weight: bold; }
         
-        .buy-btn { display: block; width: 100%; text-align: center; text-decoration: none; background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff; padding: 15px; border-radius: 12px; font-family: var(--font-head); font-weight: 800; font-size: 15px; transition: 0.3s; border: none; cursor: pointer; text-shadow: 0 1px 2px rgba(0,0,0,0.3); }
-        .buy-btn:hover { transform: scale(1.02); box-shadow: 0 10px 20px rgba(239, 68, 68, 0.3); }
-        .shop-card.priv .buy-btn { background: linear-gradient(135deg, var(--accent-gold), #d97706); }
+        .buy-btn { display: block; width: 100%; text-align: center; text-decoration: none; background: linear-gradient(135deg, #ff4d4d, #cc0000); color: #fff; padding: 15px; border-radius: 12px; font-family: var(--font-head); font-weight: 800; font-size: 15px; transition: 0.3s; border: none; cursor: pointer; text-shadow: 0 1px 3px rgba(0,0,0,0.5); box-shadow: 0 4px 15px rgba(255, 51, 51, 0.4); }
+        .buy-btn:hover { transform: scale(1.03); box-shadow: 0 8px 25px rgba(255, 51, 51, 0.6); }
+        .shop-card.priv .buy-btn { background: linear-gradient(135deg, #f59e0b, #b45309); box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4); }
+        .shop-card.priv .buy-btn:hover { box-shadow: 0 8px 25px rgba(245, 158, 11, 0.6); }
 
         /* --- Идеи --- */
         .ideas-layout { display: grid; grid-template-columns: 360px 1fr; gap: 30px; }
         @media (max-width: 900px) { .ideas-layout { grid-template-columns: 1fr; } }
-        .form-panel { background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 16px; padding: 25px; height: fit-content; position: sticky; top: 100px; }
+        .form-panel { background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 16px; padding: 25px; height: fit-content; position: sticky; top: 100px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
         .form-panel h2 { font-family: var(--font-head); font-size: 20px; margin-bottom: 20px; }
         .form-group { margin-bottom: 15px; }
         .form-group label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; font-weight: 500; }
-        .form-control { width: 100%; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); color: #fff; padding: 12px 15px; border-radius: 10px; font-family: var(--font-body); font-size: 14px; outline: none; transition: 0.2s; }
-        .form-control:focus { border-color: var(--accent-main); box-shadow: 0 0 10px rgba(255,51,51,0.1); }
+        .form-control { width: 100%; background: rgba(0,0,0,0.4); border: 1px solid var(--border-color); color: #fff; padding: 12px 15px; border-radius: 10px; font-family: var(--font-body); font-size: 14px; outline: none; transition: 0.2s; }
+        .form-control:focus { border-color: var(--accent-main); box-shadow: 0 0 15px rgba(255,51,51,0.2); }
         textarea.form-control { resize: vertical; min-height: 100px; }
         .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
         .ideas-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px; }
@@ -159,7 +164,8 @@
         .search-input { background: var(--bg-card); border: 1px solid var(--border-color); color: #fff; padding: 10px 16px; border-radius: 20px; outline: none; width: 250px; font-family: var(--font-body); font-size: 13px; }
         .ideas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
         .idea-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; transition: 0.3s; position: relative; }
-        .idea-card.pinned { border-color: var(--accent-main); box-shadow: 0 0 20px rgba(255, 51, 51, 0.1); }
+        .idea-card:hover { border-color: var(--border-hover); box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+        .idea-card.pinned { border-color: var(--accent-main); box-shadow: 0 0 20px rgba(255, 51, 51, 0.15); }
         .idea-card.pinned::before { content: "📌 Выбор стримера"; position: absolute; top: 0; right: 0; background: var(--accent-main); color: #000; font-size: 10px; font-weight: 800; padding: 4px 10px; border-bottom-left-radius: 8px; }
         .idea-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; gap: 10px; }
         .idea-title { font-size: 16px; font-weight: 600; line-height: 1.3; }
@@ -189,7 +195,7 @@
         /* --- Модалки --- */
         .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: none; align-items: center; justify-content: center; z-index: 1000; backdrop-filter: blur(5px); padding: 20px; }
         .modal-bg.show { display: flex; animation: fadeIn 0.2s ease; }
-        .modal { background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 16px; width: 100%; max-width: 800px; max-height: 90vh; display: flex; flex-direction: column; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+        .modal { background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 16px; width: 100%; max-width: 800px; max-height: 90vh; display: flex; flex-direction: column; box-shadow: 0 20px 50px rgba(0,0,0,0.7); }
         .modal-header { padding: 20px 25px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; }
         .modal-header h3 { font-family: var(--font-head); color: #fff; font-size: 20px; }
         .modal-close { background: none; border: none; color: var(--text-muted); font-size: 24px; cursor: pointer; }
@@ -221,7 +227,7 @@
         .del-item-btn { position: absolute; top: 10px; right: 10px; background: rgba(239, 68, 68, 0.2); color: #ef4444; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; }
 
         /* --- Toast --- */
-        #toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--accent-main); color: #fff; padding: 14px 28px; border-radius: 30px; font-weight: 600; font-size: 14px; transition: 0.4s; opacity: 0; z-index: 1000; font-family: var(--font-body); }
+        #toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--accent-main); color: #fff; padding: 14px 28px; border-radius: 30px; font-weight: 600; font-size: 14px; transition: 0.4s; opacity: 0; z-index: 1000; font-family: var(--font-body); box-shadow: 0 10px 30px rgba(255, 51, 51, 0.4); }
         #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
         footer { border-top: 1px solid var(--border-color); padding: 30px 20px; text-align: center; color: var(--text-muted); font-size: 13px; margin-top: auto; }
     </style>
@@ -236,16 +242,18 @@
             <button class="nav-btn active" data-tab="home">🏠 Главная</button>
             <button class="nav-btn" data-tab="ideas">💡 Идеи</button>
             <button class="nav-btn" data-tab="shop">👑 Магазин</button>
+            <button class="nav-btn" data-tab="howto">📚 Как играть</button>
         </div>
         <div class="header-actions">
             <button class="btn-admin" id="admin-toggle" title="Режим стримера">⚙️</button>
         </div>
     </header>
 
-    <div id="admin-panel">
+    <div id="admin-panel" class="">
         <div class="admin-title">Режим стримера</div>
         <button class="btn btn-primary" id="btn-constructor">🧱 Конструктор сайта</button>
         <button class="btn btn-outline" id="webhook-btn">🔗 Webhook</button>
+        <button class="btn btn-primary" id="btn-download" style="background:#10b981; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);">⬇️ Скачать HTML</button>
         <button class="btn btn-danger" id="clear-all-btn">🗑 Очистить идеи</button>
         <button class="btn btn-outline" onclick="toggleAdmin()">Выйти</button>
     </div>
@@ -253,7 +261,37 @@
     <div class="main-content">
         <!-- Главная -->
         <section class="tab-pane active" id="tab-home">
-            <div id="page-container-home"></div>
+            <div id="page-container-home"><div class="block-hero">
+                        <div class="hero-badge">✦ Интерактивный Minecraft-стрим</div>
+                        <div class="hero-title">Добро пожаловать на <br><em>Хроники Эфира</em></div>
+                        <div class="hero-desc">Здесь твои идеи и донаты превращаются в хаос на стриме .</div>
+                        
+                        <div class="hero-btns">
+                            <a href="javascript:switchTab('ideas')" class="btn btn-primary">💡 Предложить идею</a>
+                            <a href="javascript:switchTab('shop')" class="btn btn-outline">👑 В магазин</a>
+                        </div>
+                    </div><div class="block-features"><div class="features-grid">
+                        <div class="feature-card">
+                            
+                            <div class="feature-icon">💡</div>
+                            <h3>Предложи идею</h3>
+                            <p>Придумай ивент, опиши его и отправь нам.</p>
+                        </div>
+                    
+                        <div class="feature-card">
+                            
+                            <div class="feature-icon">👑</div>
+                            <h3>Поддержи стримера</h3>
+                            <p>Покупай VIP-статусы, очки и многое другое.</p>
+                        </div>
+                    
+                        <div class="feature-card">
+                            
+                            <div class="feature-icon">⚔️</div>
+                            <h3>Выживи в хаосе</h3>
+                            <p>Голосуй за ивенты, которые обрушатся на стримера.</p>
+                        </div>
+                    </div></div></div>
         </section>
 
         <!-- Идеи -->
@@ -262,9 +300,9 @@
                 <div class="form-panel">
                     <h2>💡 Предложить идею</h2>
                     <form id="idea-form">
-                        <div class="form-group"><label>Ваш ник</label><input type="text" id="author" class="form-control" placeholder="Twitch / YouTube" maxlength="20" required></div>
-                        <div class="form-group"><label>Название ивента</label><input type="text" id="title" class="form-control" placeholder="Кратко и понятно" maxlength="40" required></div>
-                        <div class="form-group"><label>Описание</label><textarea id="desc" class="form-control" placeholder="Что должно произойти?" maxlength="300" required></textarea></div>
+                        <div class="form-group"><label>Ваш ник</label><input type="text" id="author" class="form-control" placeholder="Twitch / YouTube" maxlength="20" required=""></div>
+                        <div class="form-group"><label>Название ивента</label><input type="text" id="title" class="form-control" placeholder="Кратко и понятно" maxlength="40" required=""></div>
+                        <div class="form-group"><label>Описание</label><textarea id="desc" class="form-control" placeholder="Что должно произойти?" maxlength="300" required=""></textarea></div>
                         <div class="form-row">
                             <div class="form-group">
                                 <label>Категория</label>
@@ -272,7 +310,7 @@
                                     <option value="danger">⚔️ Опасно</option><option value="fun">🎉 Весело</option><option value="helpful">💚 Полезно</option><option value="chaos">🌀 Хаос</option><option value="donate">💰 Донат</option>
                                 </select>
                             </div>
-                            <div class="form-group"><label>Цена (очки)</label><input type="number" id="cost" class="form-control" value="50" min="0" max="9999" required></div>
+                            <div class="form-group"><label>Цена (очки)</label><input type="number" id="cost" class="form-control" value="50" min="0" max="9999" required=""></div>
                         </div>
                         <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px;">Отправить идею</button>
                     </form>
@@ -280,18 +318,108 @@
                 <div>
                     <div class="ideas-toolbar">
                         <div class="filters" id="filters">
-                            <button class="filter-btn active" data-filter="all">Все</button><button class="filter-btn" data-filter="danger">Опасно</button><button class="filter-btn" data-filter="fun">Весело</button><button class="filter-btn" data-filter="helpful">Полезно</button><button class="filter-btn" data-filter="chaos">Хаос</button><button class="filter-btn" data-filter="donate">Донат</button>
+                            <button class="filter-btn" data-filter="all">Все</button><button class="filter-btn" data-filter="danger">Опасно</button><button class="filter-btn" data-filter="fun">Весело</button><button class="filter-btn" data-filter="helpful">Полезно</button><button class="filter-btn" data-filter="chaos">Хаос</button><button class="filter-btn active" data-filter="donate">Донат</button>
                         </div>
                         <input type="text" class="search-input" id="search" placeholder="Поиск идей...">
                     </div>
-                    <div class="ideas-grid" id="ideas-grid"></div>
+                    <div class="ideas-grid" id="ideas-grid"><div style="text-align:center; padding: 40px; color: var(--text-muted); grid-column: 1/-1;"><h3>👻 Здесь пока пусто</h3><p>Стань первым, кто предложит идею!</p></div></div>
                 </div>
             </div>
         </section>
 
         <!-- Магазин -->
         <section class="tab-pane" id="tab-shop">
-            <div id="page-container-shop"></div>
+            <div id="page-container-shop"><div class="block-shop">
+                        <div style="text-align:center; margin-bottom:40px;">
+                            <h1 class="section-title">Магазин и Привилегии</h1>
+                            <p style="color:var(--text-muted); margin-bottom:20px;">Поддержи стрим или закажи персональный хаос!</p>
+                            <div class="shop-filters">
+                                <button class="shop-filter-btn " onclick="setShopFilter('all')">Все</button>
+                                <button class="shop-filter-btn active" onclick="setShopFilter('priv')">Привилегии</button>
+                                <button class="shop-filter-btn " onclick="setShopFilter('event')">Донат-ивенты</button>
+                            </div>
+                        </div>
+                    <div class="shop-grid">
+                        <div class="shop-card priv ">
+                            <div class="shop-icon">👑</div>
+                            <div class="shop-title">VIP-статус (30 дней)</div>
+                            <div class="shop-price">99 <small>₽ / мес</small></div>
+                            <div class="shop-desc">Максимальный набор возможностей.</div>
+                            <ul class="shop-features"><li>VIP-роль в Discord с отдельным цветом и приоритетом в очереди на сервер.</li><li>Префикс/титул [VIP] в чате, табе и профиле</li><li>доступ к просмотру кто брал вещи с сундука, ломал/ставил блок и т.д  (/co i)</li><li>Свой звук входа на сервер (join sound) /menu</li><li>Кастомные сообщения о входе/выходе /menu</li><li>Кастомное сообщение о смерти (death message) /menu</li><li>/seen &lt;ник&gt; — когда игрок последний раз был онлайн.</li><li>/coords — отправить свои координаты в чат</li><li>Возможность отправлять сообщения в minecraft чат сервера через дискорд</li><li>X2 Очков за сообщения чата стрима,  раз в 5 минут</li><li>озвучка сообщений на стриме</li></ul>
+                            <a href="https://www.donationalerts.com/r/hikita34576" target="_blank" class="buy-btn">Оплатить</a>
+                        </div>
+                    
+                        <div class="shop-card priv ">
+                            <div class="shop-icon">🟡</div>
+                            <div class="shop-title">Очки / Баллы</div>
+                            <div class="shop-price">1 <small>₽</small></div>
+                            <div class="shop-desc">при покупке очков / баллов , пишите в сообщение при оплате ваш ник на ютубе . Который начинается с @ для выдачи .</div>
+                            <ul class="shop-features"><li>1 рубль = 2 очка / балла</li></ul>
+                            <a href="https://www.donationalerts.com/r/hikita34576" target="_blank" class="buy-btn">Оплатить</a>
+                        </div>
+                    
+                        <div class="shop-card priv ">
+                            <div class="shop-icon">🔊</div>
+                            <div class="shop-title">озвучка чата</div>
+                            <div class="shop-price">70 <small>₽ мес</small></div>
+                            <div class="shop-desc">после покупки , ваши сообщения буду озвучиваться на стриме
+
+. При покупке , пишите в сообщение при оплате ваш ник на ютубе . Который начинается с @ для выдачи .</div>
+                            <ul class="shop-features"><li>озвучка чата на месяц</li></ul>
+                            <a href="https://www.donationalerts.com/r/hikita34576" target="_blank" class="buy-btn">Оплатить</a>
+                        </div>
+                    </div></div></div>
+        </section>
+
+        <!-- Как играть -->
+        <section class="tab-pane" id="tab-howto">
+            <div class="block-hero">
+                <div class="hero-badge">📚 Руководство зрителя</div>
+                <h1 class="hero-title">Как <em>получить очки</em> и влиять на игру</h1>
+                <p class="hero-desc">Полное руководство по экосистеме Хроники Эфира. Узнай, как зарабатывать очки и управлять хаосом на стриме.</p>
+            </div>
+
+            <div class="block-features">
+                <h2 class="section-title">💰 Как получить очки</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">💬</div>
+                        <h3>Пиши в чат стрима</h3>
+                        <p>За сообщения в чате стрима начисляется <b style="color:var(--accent-main)">10 очков раз в 5 минут</b>. За сам просмотр стрима очки не начисляются.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💸</div>
+                        <h3>Купи очки</h3>
+                        <p>1 рубль = 2 очка / балла. При покупке пиши ник на YouTube (начинается с @) в сообщении оплаты.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h3>Проверь баланс</h3>
+                        <p>Напиши <b style="color:var(--accent-main)">!баланс</b> в чат стрима, чтобы узнать свой текущий баланс очков.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="block-features">
+                <h2 class="section-title">⚡ Как влиять на игру</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🗳️</div>
+                        <h3>Голосуй на стриме</h3>
+                        <p>Когда идёт голосование — напиши <b style="color:var(--accent-main)">1, 2, 3 или 4</b> в чат стрима. Голоса тратят очки. Побеждает вариант с наибольшим числом голосов.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🌀</div>
+                        <h3>Напиши «хаос» в чат</h3>
+                        <p>Бесплатно, без очков. Просто напиши слово <b style="color:var(--accent-main)">хаос</b> в чат стрима — и запустится случайный ивент. Кулдаун: <b>30 секунд</b>.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🛒</div>
+                        <h3>Магазин в Discord</h3>
+                        <p>Если у тебя есть привязка Discord — можно купить ивент за очки прямо в магазине Discord-бота. Ивент сразу обрушится на стримера.</p>
+                    </div>
+                </div>
+            </div>
         </section>
     </div>
 
@@ -318,7 +446,23 @@
                         <button class="btn btn-danger" style="width:100%;" onclick="resetSiteData()">Сбросить к заводским</button>
                     </div>
                     <div>
-                        <div id="block-list"></div>
+                        <div id="block-list"><div class="block-list-item">
+                    <span>1. Заголовок (Hero)</span>
+                    <div class="block-actions">
+                        <button onclick="moveBlock(0, -1)" title="Вверх">↑</button>
+                        <button onclick="moveBlock(0, 1)" title="Вниз">↓</button>
+                        <button onclick="editBlock('h1')" title="Редактировать">✏️</button>
+                        <button class="del" onclick="deleteBlock(0)" title="Удалить">🗑</button>
+                    </div>
+                </div><div class="block-list-item">
+                    <span>2. Сетка карточек</span>
+                    <div class="block-actions">
+                        <button onclick="moveBlock(1, -1)" title="Вверх">↑</button>
+                        <button onclick="moveBlock(1, 1)" title="Вниз">↓</button>
+                        <button onclick="editBlock('h2')" title="Редактировать">✏️</button>
+                        <button class="del" onclick="deleteBlock(1)" title="Удалить">🗑</button>
+                    </div>
+                </div></div>
                         <div style="display:flex; gap:10px; margin-top:20px;">
                             <select id="new-block-type" class="form-control" style="width:200px;">
                                 <option value="hero">Заголовок (Hero)</option>
@@ -342,10 +486,47 @@
     <div class="modal-bg" id="block-edit-modal">
         <div class="modal" style="max-width: 700px;">
             <div class="modal-header">
-                <h3 id="block-edit-title">Редактирование</h3>
+                <h3 id="block-edit-title">Редактирование: features</h3>
                 <button class="modal-close" onclick="document.getElementById('block-edit-modal').classList.remove('show')">×</button>
             </div>
-            <div class="modal-body" id="block-edit-body"></div>
+            <div class="modal-body" id="block-edit-body">
+                    <div class="edit-group"><label>Общий заголовок секции</label><input type="text" id="eb-feat-title" value=""></div>
+                    <div id="features-edit-list">
+                    <div class="feature-edit-item">
+                        <button class="del-item-btn" onclick="removeFeatureItem(0)">X</button>
+                        <div class="edit-group"><label>Иконка (если нет картинки)</label><input type="text" value="💡" oninput="updateFeature(0, 'icon', this.value)"></div>
+                        <div class="edit-group">
+                            <label>Картинка карточки</label>
+                            <input type="file" accept="image/*" onchange="handleImageUpload(event, (base64) =&gt; { updateFeature(0, 'image', base64); showToast('Картинка загружена!'); })">
+                        </div>
+                        <div class="edit-group"><label>Заголовок</label><input type="text" value="Предложи идею" oninput="updateFeature(0, 'title', this.value)"></div>
+                        <div class="edit-group"><label>Описание</label><textarea oninput="updateFeature(0, 'desc', this.value)">Придумай ивент, опиши его и отправь нам.</textarea></div>
+                    </div>
+                
+                    <div class="feature-edit-item">
+                        <button class="del-item-btn" onclick="removeFeatureItem(1)">X</button>
+                        <div class="edit-group"><label>Иконка (если нет картинки)</label><input type="text" value="👑" oninput="updateFeature(1, 'icon', this.value)"></div>
+                        <div class="edit-group">
+                            <label>Картинка карточки</label>
+                            <input type="file" accept="image/*" onchange="handleImageUpload(event, (base64) =&gt; { updateFeature(1, 'image', base64); showToast('Картинка загружена!'); })">
+                        </div>
+                        <div class="edit-group"><label>Заголовок</label><input type="text" value="Поддержи стримера" oninput="updateFeature(1, 'title', this.value)"></div>
+                        <div class="edit-group"><label>Описание</label><textarea oninput="updateFeature(1, 'desc', this.value)">Покупай VIP-статусы, очки и многое другое.</textarea></div>
+                    </div>
+                
+                    <div class="feature-edit-item">
+                        <button class="del-item-btn" onclick="removeFeatureItem(2)">X</button>
+                        <div class="edit-group"><label>Иконка (если нет картинки)</label><input type="text" value="⚔️" oninput="updateFeature(2, 'icon', this.value)"></div>
+                        <div class="edit-group">
+                            <label>Картинка карточки</label>
+                            <input type="file" accept="image/*" onchange="handleImageUpload(event, (base64) =&gt; { updateFeature(2, 'image', base64); showToast('Картинка загружена!'); })">
+                        </div>
+                        <div class="edit-group"><label>Заголовок</label><input type="text" value="Выживи в хаосе" oninput="updateFeature(2, 'title', this.value)"></div>
+                        <div class="edit-group"><label>Описание</label><textarea oninput="updateFeature(2, 'desc', this.value)">Голосуй за ивенты, которые обрушатся на стримера.</textarea></div>
+                    </div>
+                </div>
+                    <button class="btn btn-outline" style="width:100%;" onclick="addFeatureItem()">+ Добавить карточку</button>
+                </div>
             <div class="modal-footer">
                 <button class="btn btn-outline" onclick="document.getElementById('block-edit-modal').classList.remove('show')">Отмена</button>
                 <button class="btn btn-primary" onclick="applyBlockEdit()">Применить</button>
@@ -371,73 +552,317 @@
         </div>
     </div>
 
-    <div id="toast"></div>
+    <div id="toast" class="">Сайт успешно обновлен!</div>
     <footer><p>© 2026 Хроники Эфира. Не связан с Mojang Studios и Microsoft.</p></footer>
 
     <script>
         // ==========================================
         // НАСТРОЙКА БЕЗОПАСНОСТИ
-        // .
-        // Текущий пароль: ..... (в  это =)
-        // Чтобы сменить пароль: зайдите на .org, введите новый пароль, 
-        // с
+        // Текущий пароль: admin (в Base64 это YWRtaW4=)
+        // Чтобы сменить пароль: зайдите на base64encode.org, введите новый пароль, 
+        // скопируйте результат и вставьте ниже в кавычки.
         // ==========================================
         const ADMIN_PASSWORD = "YWRtaW4="; 
 
         // --- Данные по умолчанию ---
         const DEFAULT_DATA = {
-            theme: { accent: "#ff3333" },
-            pages: {
-                home: [
-                    { id: "h1", type: "hero", data: { title: "Добро пожаловать на <br><em>Хроники Эфира</em>", desc: "Здесь твои идеи и донаты превращаются в хаос на стриме .", image: "", btn1: "💡 Предложить идею", url1: "tab:ideas", btn2: "👑 В магазин", url2: "tab:shop" } },
-                    { id: "h2", type: "features", data: { title: "", items: [ 
-                        { icon: "💡", image: "", title: "Предложи идею", desc: "Придумай ивент, опиши его и отправь нам." }, 
-                        { icon: "👑", image: "", title: "Поддержи стримера", desc: "Покупай VIP-статусы, очки и многое другое." }, 
-                        { icon: "⚔️", image: "", title: "Выживи в хаосе", desc: "Голосуй за ивенты, которые обрушатся на стримера." } 
-                    ] } }
-                ],
-                shop: [
-                    { id: "s1", type: "shop", data: { title: "Магазин и Привилегии", desc: "Поддержи стрим или закажи персональный хаос!" } }
-                ]
+    "theme": {
+        "accent": "#ff3333"
+    },
+    "pages": {
+        "home": [
+            {
+                "id": "h1",
+                "type": "hero",
+                "data": {
+                    "title": "Добро пожаловать на <br><em>Хроники Эфира</em>",
+                    "desc": "Здесь твои идеи и донаты превращаются в хаос на стриме .",
+                    "image": "",
+                    "btn1": "💡 Предложить идею",
+                    "url1": "tab:ideas",
+                    "btn2": "👑 В магазин",
+                    "url2": "tab:shop"
+                }
             },
-            shopItems: [
-                { type: "priv", icon: "👑", image: "", title: "VIP-статус (30 дней)", price: "99", priceSuffix: "₽ / мес", desc: "Максимальный набор возможностей.", popular: false, features: [
-                    "VIP-роль в Discord с отдельным цветом и приоритетом в очереди на сервер.",
-                    "Префикс/титул [VIP] в чате, табе и профиле",
-                    "доступ к просмотру кто брал вещи с сундука, ломал/ставил блок и т.д (/co i)",
-                    "Свой звук входа на сервер (join sound) /menu",
-                    "Кастомные сообщения о входе/выходе /menu",
-                    "Кастомное сообщение о смерти (death message) /menu",
-                    "/seen <ник> — когда игрок последний раз был онлайн.",
-                    "/coords — отправить свои координаты в чат",
-                    "Возможность отправлять сообщения в minecraft чат сервера через дискорд",
-                    "X2 Очков за сообщения чата стрима, раз в 5 минут",
-                    "озвучка сообщений на стриме"
-                ], link: "https://www.donationalerts.com/r/hikita34576" },
-                { type: "priv", icon: "🟡", image: "", title: "Очки / Баллы", price: "1", priceSuffix: "₽", desc: "при покупке очков / баллов , пишите в сообщение при оплате ваш ник на ютубе . Который начинается с @ для выдачи .", popular: false, features: ["1 рубль = 2 очка / балла"], link: "https://www.donationalerts.com/r/hikita34576" },
-                { type: "priv", icon: "🔊", image: "", title: "озвучка чата", price: "70", priceSuffix: "₽ мес", desc: "после покупки , ваши сообщения буду озвучиваться на стриме", popular: false, features: ["озвучка чата на месяц"], link: "https://www.donationalerts.com/r/hikita34576" },
-                { type: "event", icon: "🧸", image: "", title: "Выдать тотем", price: "15", priceSuffix: "₽", desc: "Стример получает тотем бессмертия.", popular: false, features: [], link: "https://www.donationalerts.com/r/hikita34576" },
-                { type: "event", icon: "🌀", image: "", title: "Путаница рецептов", price: "25", priceSuffix: "₽", desc: "Все крафты на время дают случайный результат.", popular: false, features: [], link: "https://www.donationalerts.com/r/hikita34576" },
-                { type: "event", icon: "🪙", image: "", title: "МОНЕТА СУДЬБЫ", price: "33", priceSuffix: "₽", desc: "Орёл — богатство, решка — проклятие.", popular: false, features: [], link: "https://www.donationalerts.com/r/hikita34576" },
-                { type: "event", icon: "☠️", image: "", title: "АПОКАЛИПСИС", price: "35", priceSuffix: "₽", desc: "Шесть случайных ивентов подряд.", popular: false, features: [], link: "https://www.donationalerts.com/r/hikita34576" },
-                { type: "event", icon: "💣", image: "", title: "ЦЕПНАЯ БОМБА", price: "37", priceSuffix: "₽", desc: "Восемь зарядов. Восемь взрывов.", popular: false, features: [], link: "https://www.donationalerts.com/r/hikita34576" },
-                { type: "event", icon: "🌍", image: "", title: "Глобальный телепорт", price: "49", priceSuffix: "₽", desc: "Стример телепортируется в случайную точку мира.", popular: false, features: [], link: "https://www.donationalerts.com/r/hikita34576" },
-                { type: "event", icon: "🧟", image: "", title: "Зомби в незерите", price: "50", priceSuffix: "₽", desc: "Зомби в незеритовой броне атакует!", popular: false, features: [], link: "https://www.donationalerts.com/r/hikita34576" },
-                { type: "event", icon: "🕷️", image: "", title: "Король пауков", price: "55", priceSuffix: "₽", desc: "Гигантский паук и его свита!", popular: false, features: [], link: "https://www.donationalerts.com/r/hikita34576" },
-                { type: "event", icon: "🪙", image: "", title: "ВСЁ ИЛИ НИЧЕГО", price: "66", priceSuffix: "₽", desc: "50% — богатство богов. 50% — уничтожение.", popular: false, features: [], link: "https://www.donationalerts.com/r/hikita34576" },
-                { type: "event", icon: "❄️", image: "", title: "ЛЕДЯНАЯ БОМБА", price: "65", priceSuffix: "₽", desc: "Взрыв замораживает всё вокруг.", popular: false, features: [], link: "https://www.donationalerts.com/r/hikita34576" },
-                { type: "event", icon: "🔥", image: "", title: "ОГНЕННЫЙ ШТОРМ", price: "77", priceSuffix: "₽", desc: "Небо горит. Земля горит. Всё горит.", popular: false, features: [], link: "https://www.donationalerts.com/r/hikita34576" },
-                { type: "event", icon: "🕳️", image: "", title: "БОМБА ПУСТОТЫ", price: "80", priceSuffix: "₽", desc: "30×30×20 исчезает. Остаётся бездна.", popular: false, features: [], link: "https://www.donationalerts.com/r/hikita34576" },
-                { type: "event", icon: "☢️", image: "", title: "МИНИ-ЯДЕРКА", price: "99", priceSuffix: "₽", desc: "Радиация. Ударная волна. Ожоги.", popular: false, features: [], link: "https://www.donationalerts.com/r/hikita34576" },
-                { type: "event", icon: "👻", image: "", title: "Спавн: Гаст", price: "149", priceSuffix: "₽", desc: "Призыв гаста, который атакует огненными шарами.", popular: false, features: [], link: "https://www.donationalerts.com/r/hikita34576" },
-                { type: "event", icon: "💀", image: "", title: "БОМБА АПОКАЛИПСИСА", price: "160", priceSuffix: "₽", desc: "Полное уничтожение. Никто не выживет.", popular: true, features: [], link: "https://www.donationalerts.com/r/hikita34576" }
-            ]
-        };
+            {
+                "id": "h2",
+                "type": "features",
+                "data": {
+                    "title": "",
+                    "items": [
+                        {
+                            "icon": "💡",
+                            "image": "",
+                            "title": "Предложи идею",
+                            "desc": "Придумай ивент, опиши его и отправь нам."
+                        },
+                        {
+                            "icon": "👑",
+                            "image": "",
+                            "title": "Поддержи стримера",
+                            "desc": "Покупай VIP-статусы, очки и многое другое."
+                        },
+                        {
+                            "icon": "⚔️",
+                            "image": "",
+                            "title": "Выживи в хаосе",
+                            "desc": "Голосуй за ивенты, которые обрушатся на стримера."
+                        }
+                    ]
+                }
+            }
+        ],
+        "shop": [
+            {
+                "id": "s1",
+                "type": "shop",
+                "data": {
+                    "title": "Магазин и Привилегии",
+                    "desc": "Поддержи стрим или закажи персональный хаос!"
+                }
+            }
+        ]
+    },
+    "shopItems": [
+        {
+            "type": "priv",
+            "icon": "👑",
+            "image": "",
+            "title": "VIP-статус (30 дней)",
+            "price": "99",
+            "priceSuffix": "₽ / мес",
+            "desc": "Максимальный набор возможностей.",
+            "popular": false,
+            "features": [
+                "VIP-роль в Discord с отдельным цветом и приоритетом в очереди на сервер.",
+                "Префикс/титул [VIP] в чате, табе и профиле",
+                "доступ к просмотру кто брал вещи с сундука, ломал/ставил блок и т.д  (/co i)",
+                "Свой звук входа на сервер (join sound) /menu",
+                "Кастомные сообщения о входе/выходе /menu",
+                "Кастомное сообщение о смерти (death message) /menu",
+                "/seen <ник> — когда игрок последний раз был онлайн.",
+                "/coords — отправить свои координаты в чат",
+                "Возможность отправлять сообщения в minecraft чат сервера через дискорд",
+                "X2 Очков за сообщения чата стрима,  раз в 5 минут",
+                "озвучка сообщений на стриме"
+            ],
+            "link": "https://www.donationalerts.com/r/hikita34576"
+        },
+        {
+            "type": "priv",
+            "icon": "🟡",
+            "image": "",
+            "title": "Очки / Баллы",
+            "price": "1",
+            "priceSuffix": "₽",
+            "desc": "при покупке очков / баллов , пишите в сообщение при оплате ваш ник на ютубе . Который начинается с @ для выдачи .",
+            "popular": false,
+            "features": [
+                "1 рубль = 2 очка / балла"
+            ],
+            "link": "https://www.donationalerts.com/r/hikita34576"
+        },
+        {
+            "type": "priv",
+            "icon": "🔊",
+            "image": "",
+            "title": "озвучка чата",
+            "price": "70",
+            "priceSuffix": "₽ мес",
+            "desc": "после покупки , ваши сообщения буду озвучиваться на стриме\n\n. При покупке , пишите в сообщение при оплате ваш ник на ютубе . Который начинается с @ для выдачи .",
+            "popular": false,
+            "features": [
+                "озвучка чата на месяц"
+            ],
+            "link": "https://www.donationalerts.com/r/hikita34576"
+        },
+        {
+            "type": "event",
+            "icon": "🧸",
+            "image": "",
+            "title": "Выдать тотем",
+            "price": "15",
+            "priceSuffix": "₽",
+            "desc": "Стример получает тотем бессмертия.",
+            "popular": false,
+            "features": [],
+            "link": "https://www.donationalerts.com/r/hikita34576"
+        },
+        {
+            "type": "event",
+            "icon": "🌀",
+            "image": "",
+            "title": "Путаница рецептов",
+            "price": "25",
+            "priceSuffix": "₽",
+            "desc": "Все крафты на время дают случайный результат.",
+            "popular": false,
+            "features": [],
+            "link": "https://www.donationalerts.com/r/hikita34576"
+        },
+        {
+            "type": "event",
+            "icon": "🪙",
+            "image": "",
+            "title": "МОНЕТА СУДЬБЫ",
+            "price": "33",
+            "priceSuffix": "₽",
+            "desc": "Орёл — богатство, решка — проклятие.",
+            "popular": false,
+            "features": [],
+            "link": "https://www.donationalerts.com/r/hikita34576"
+        },
+        {
+            "type": "event",
+            "icon": "☠️",
+            "image": "",
+            "title": "АПОКАЛИПСИС",
+            "price": "35",
+            "priceSuffix": "₽",
+            "desc": "Шесть случайных ивентов подряд.",
+            "popular": false,
+            "features": [],
+            "link": "https://www.donationalerts.com/r/hikita34576"
+        },
+        {
+            "type": "event",
+            "icon": "💣",
+            "image": "",
+            "title": "ЦЕПНАЯ БОМБА",
+            "price": "37",
+            "priceSuffix": "₽",
+            "desc": "Восемь зарядов. Восемь взрывов.",
+            "popular": false,
+            "features": [],
+            "link": "https://www.donationalerts.com/r/hikita34576"
+        },
+        {
+            "type": "event",
+            "icon": "🌍",
+            "image": "",
+            "title": "Глобальный телепорт",
+            "price": "49",
+            "priceSuffix": "₽",
+            "desc": "Стример телепортируется в случайную точку мира.",
+            "popular": false,
+            "features": [],
+            "link": "https://www.donationalerts.com/r/hikita34576"
+        },
+        {
+            "type": "event",
+            "icon": "🧟",
+            "image": "",
+            "title": "Зомби в незерите",
+            "price": "50",
+            "priceSuffix": "₽",
+            "desc": "Зомби в незеритовой броне атакует!",
+            "popular": false,
+            "features": [],
+            "link": "https://www.donationalerts.com/r/hikita34576"
+        },
+        {
+            "type": "event",
+            "icon": "🕷️",
+            "image": "",
+            "title": "Король пауков",
+            "price": "55",
+            "priceSuffix": "₽",
+            "desc": "Гигантский паук и его свита!",
+            "popular": false,
+            "features": [],
+            "link": "https://www.donationalerts.com/r/hikita34576"
+        },
+        {
+            "type": "event",
+            "icon": "🪙",
+            "image": "",
+            "title": "ВСЁ ИЛИ НИЧЕГО",
+            "price": "66",
+            "priceSuffix": "₽",
+            "desc": "50% — богатство богов. 50% — уничтожение.",
+            "popular": false,
+            "features": [],
+            "link": "https://www.donationalerts.com/r/hikita34576"
+        },
+        {
+            "type": "event",
+            "icon": "❄️",
+            "image": "",
+            "title": "ЛЕДЯНАЯ БОМБА",
+            "price": "65",
+            "priceSuffix": "₽",
+            "desc": "Взрыв замораживает всё вокруг.",
+            "popular": false,
+            "features": [],
+            "link": "https://www.donationalerts.com/r/hikita34576"
+        },
+        {
+            "type": "event",
+            "icon": "🔥",
+            "image": "",
+            "title": "ОГНЕННЫЙ ШТОРМ",
+            "price": "77",
+            "priceSuffix": "₽",
+            "desc": "Небо горит. Земля горит. Всё горит.",
+            "popular": false,
+            "features": [],
+            "link": "https://www.donationalerts.com/r/hikita34576"
+        },
+        {
+            "type": "event",
+            "icon": "🕳️",
+            "image": "",
+            "title": "БОМБА ПУСТОТЫ",
+            "price": "80",
+            "priceSuffix": "₽",
+            "desc": "30×30×20 исчезает. Остаётся бездна.",
+            "popular": false,
+            "features": [],
+            "link": "https://www.donationalerts.com/r/hikita34576"
+        },
+        {
+            "type": "event",
+            "icon": "☢️",
+            "image": "",
+            "title": "МИНИ-ЯДЕРКА",
+            "price": "99",
+            "priceSuffix": "₽",
+            "desc": "Радиация. Ударная волна. Ожоги.",
+            "popular": false,
+            "features": [],
+            "link": "https://www.donationalerts.com/r/hikita34576"
+        },
+        {
+            "type": "event",
+            "icon": "👻",
+            "image": "",
+            "title": "Спавн: Гаст",
+            "price": "149",
+            "priceSuffix": "₽",
+            "desc": "Призыв гаста, который атакует огненными шарами.",
+            "popular": false,
+            "features": [],
+            "link": "https://www.donationalerts.com/r/hikita34576"
+        },
+        {
+            "type": "event",
+            "icon": "💀",
+            "image": "",
+            "title": "БОМБА АПОКАЛИПСИСА",
+            "price": "160",
+            "priceSuffix": "₽",
+            "desc": "Полное уничтожение. Никто не выживет.",
+            "popular": true,
+            "features": [],
+            "link": "https://www.donationalerts.com/r/hikita34576"
+        }
+    ]
+};
 
-        let siteData = JSON.parse(localStorage.getItem('ether_chronicles_v5')) || JSON.parse(JSON.stringify(DEFAULT_DATA));
-        let ideas = JSON.parse(localStorage.getItem('ether_ideas_v5')) || [];
-        let userVotes = JSON.parse(localStorage.getItem('ether_votes_v5')) || {}; 
-        let webhookUrl = localStorage.getItem('ether_webhook_v5') || '';
+        let siteData = JSON.parse(localStorage.getItem('ether_chronicles_v6')) || JSON.parse(JSON.stringify(DEFAULT_DATA));
+        let ideas = JSON.parse(localStorage.getItem('ether_ideas_v6')) || [];
+        let userVotes = JSON.parse(localStorage.getItem('ether_votes_v6')) || {}; 
+        let webhookUrl = localStorage.getItem('ether_webhook_v6') || '';
         
         let currentConstructorPage = 'home';
         let editingBlockId = null;
@@ -593,7 +1018,7 @@
         function resetSiteData() {
             if(confirm('Сбросить все настройки сайта до заводских (как на скриншотах)? Ваши текущие изменения будут удалены.')) {
                 siteData = JSON.parse(JSON.stringify(DEFAULT_DATA));
-                localStorage.setItem('ether_chronicles_v5', JSON.stringify(siteData));
+                localStorage.setItem('ether_chronicles_v6', JSON.stringify(siteData));
                 applyTheme();
                 renderPages();
                 renderConstructorBlocks();
@@ -797,12 +1222,49 @@
 
         // --- Сохранение ---
         function saveConstructor() {
-            localStorage.setItem('ether_chronicles_v5', JSON.stringify(siteData));
+            localStorage.setItem('ether_chronicles_v6', JSON.stringify(siteData));
             applyTheme();
             renderPages();
             document.getElementById('constructor-modal').classList.remove('show');
             showToast('Сайт успешно обновлен!');
         }
+
+        // --- Скачивание HTML ---
+        function downloadHTML() {
+            // Клонируем DOM для очистки состояния режима стримера
+            const clone = document.documentElement.cloneNode(true);
+            
+            // Убираем активную админ-панель из клона
+            const adminPanel = clone.querySelector('#admin-panel');
+            if (adminPanel) adminPanel.classList.remove('active');
+            
+            // Сбрасываем активные классы у вкладок и кнопок навигации
+            clone.querySelectorAll('.tab-pane.active').forEach(el => el.classList.remove('active'));
+            clone.querySelectorAll('.nav-btn.active').forEach(el => el.classList.remove('active'));
+            
+            // Делаем главную вкладку активной в скачанном файле
+            const homeTab = clone.querySelector('#tab-home');
+            if (homeTab) homeTab.classList.add('active');
+            const homeBtn = clone.querySelector('.nav-btn[data-tab="home"]');
+            if (homeBtn) homeBtn.classList.add('active');
+            
+            // Получаем HTML из клона
+            let html = '<!DOCTYPE html>\n' + clone.outerHTML;
+            
+            // Заменяем дефолтные данные на текущие, чтобы они сохранились в файле
+            const dataString = JSON.stringify(siteData, null, 4);
+            html = html.replace(/const DEFAULT_DATA = [\s\S]*?;\n\n        let siteData/, `const DEFAULT_DATA = ${dataString};\n\n        let siteData`);
+            
+            // Скачиваем
+            const blob = new Blob([html], {type: 'text/html'});
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'Хроники_Эфира.html';
+            a.click();
+            URL.revokeObjectURL(a.href);
+            showToast('Файл с изменениями скачан!');
+        }
+        document.getElementById('btn-download').addEventListener('click', downloadHTML);
 
         // --- Админка ---
         let isAdmin = false;
@@ -818,7 +1280,7 @@
                 toggleAdmin();
             } else {
                 const pass = prompt('Введите код доступа:');
-                if (pass && btoa(pass) === ADMIN_PASSWORD) { // Проверка  пароля
+                if (pass && btoa(pass) === ADMIN_PASSWORD) { // Проверка пароля
                     isAdmin = true;
                     document.getElementById('admin-panel').classList.add('active');
                     renderIdeas();
@@ -836,13 +1298,13 @@
 
         function saveWebhook() {
             webhookUrl = document.getElementById('webhook-url').value.trim();
-            localStorage.setItem('ether_webhook_v5', webhookUrl);
+            localStorage.setItem('ether_webhook_v6', webhookUrl);
             document.getElementById('webhook-modal').classList.remove('show');
             showToast('Webhook сохранен!');
         }
 
         // --- Идеи ---
-        function saveData() { localStorage.setItem('ether_ideas_v5', JSON.stringify(ideas)); }
+        function saveData() { localStorage.setItem('ether_ideas_v6', JSON.stringify(ideas)); }
         function timeAgo(ts) { const d = Date.now() - ts; const m = Math.floor(d/60000); if(m<1)return 'только что'; if(m<60)return m+' мин. назад'; const h=Math.floor(m/60); if(h<24)return h+' ч. назад'; return Math.floor(h/24)+' дн. назад'; }
 
         function renderIdeas() {
@@ -887,7 +1349,7 @@
             if (i) { 
                 i.upvotes++; 
                 userVotes[id] = true; 
-                localStorage.setItem('ether_votes_v5', JSON.stringify(userVotes)); 
+                localStorage.setItem('ether_votes_v6', JSON.stringify(userVotes)); 
                 saveData(); 
                 renderIdeas(); 
             }
@@ -935,5 +1397,5 @@
         renderPages();
         renderIdeas();
     </script>
-</body>
-</html>
+
+</body></html>
